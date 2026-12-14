@@ -19,7 +19,6 @@
     //         <&kp LEFT_ARROW>,
     //         <&kp UP_ARROW>,
     //         <&kp DOWN_ARROW>;
-
     //     tick = <10>;
     //     wait-ms = <5>;
     //     tap-ms = <5>;
@@ -65,17 +64,20 @@
         };
 
         // マウスボタン: 押している間は押しっぱなし (ドラッグ可)、離したらレイヤー0へ戻る
+
         mkp_to0: mkp_to0 {
             compatible = "zmk,behavior-macro-one-param";
             #binding-cells = <1>;
-            bindings
-                = <&macro_param_1to1>
-                , <&macro_press &mkp MACRO_PLACEHOLDER>
-                , <&macro_pause_for_release>
-                , <&macro_param_1to1>
-                , <&macro_release &mkp MACRO_PLACEHOLDER>
-                , <&macro_tap &to 0>
-                ;
+            bindings =
+                <&macro_param_1to1>,
+                <&macro_press>,
+                <&mkp MACRO_PLACEHOLDER>,
+                <&macro_pause_for_release>,
+                <&macro_param_1to1>,
+                <&macro_release>,
+                <&mkp MACRO_PLACEHOLDER>,
+                <&macro_tap>,
+                <&to 0>;
         };
     };
 
@@ -92,6 +94,7 @@
         // 単押し: 第2引数のキー / 長押し: 第1引数のキー
         // 長押しで Backspace を連打したいときは「単押し→すぐ長押し」(quick-tap)
         // 文字入力の直後は長押し判定しない (require-prior-idle) ので誤爆しにくい
+
         mt_bspc: mt_bspc {
             compatible = "zmk,behavior-hold-tap";
             label = "MT_BSPC";
@@ -111,7 +114,7 @@
         default_layer {
             bindings = <
 &kp Q             &kp W         &kp E         &kp R                        &kp T                                                          &kp Y        &kp U  &lt 5 I    &kp O    &kp P
-&kp A             &kp S         &kp D         &kp F                        &kp G        &mt_bspc LEFT_GUI BACKSPACE                      &kp MINUS      &kp H        &kp J  &kp K      &kp L    &kp SQT
+&kp A             &kp S         &kp D         &kp F                        &kp G        &mt_bspc LEFT_GUI BACKSPACE        &kp MINUS      &kp H        &kp J  &kp K      &kp L    &kp SQT
 &mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                        &kp B        &kp COLON                          &kp SEMICOLON  &kp N        &kp M  &kp COMMA  &kp DOT  &kp SLASH
 &kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt_to_layer_0 6 INT_HENKAN  &lt 2 SPACE  &lt_to_layer_0 3 INT_MUHENKAN      &kp BACKSPACE  &lt 1 ENTER                             &kp DEL
             >;
@@ -152,8 +155,8 @@
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans        &trans        &trans        &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp_to0 MB1  &mkp_to0 MB3  &mkp_to0 MB2  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &to 0         &trans        &trans        &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans        &to 0         &trans        &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                            &trans
             >;
         };
 
