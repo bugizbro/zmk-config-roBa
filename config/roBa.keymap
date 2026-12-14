@@ -79,6 +79,18 @@
                 <&macro_tap>,
                 <&to 0>;
         };
+
+        // 左クリック → 少し待ってペースト (Cmd+V) → レイヤー0へ戻る
+        click_paste: click_paste {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings =
+                <&macro_wait_time 100>,
+                <&macro_tap>,
+                <&mkp MB1>,
+                <&kp LG(V)>,
+                <&to 0>;
+        };
     };
 
     behaviors {
@@ -153,9 +165,9 @@
 
         MOUSE {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                      &trans  &trans        &trans        &trans        &trans
+&trans  &trans  &trans  &trans  &trans                      &trans  &trans        &trans        &click_paste  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp_to0 MB1  &mkp_to0 MB3  &mkp_to0 MB2  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans        &to 0         &trans        &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &kp LG(C)     &to 0         &kp LG(V)     &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                            &trans
             >;
         };
