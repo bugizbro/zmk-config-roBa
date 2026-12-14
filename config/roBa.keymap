@@ -12,6 +12,21 @@
     automouse-layer = <4>;
     scroll-layers = <5>;
 
+    // MOUSE レイヤーで F を押している間 (レイヤー7) にボールを転がすと macOS の画面操作
+    // 右/左: デスクトップ切り替え (Ctrl+→/←)、上: Mission Control (Ctrl+↑)、下: アプリケーション Exposé (Ctrl+↓)
+    desktop {
+        layers = <7>;
+        bindings =
+            <&kp LC(RIGHT_ARROW)>,
+            <&kp LC(LEFT_ARROW)>,
+            <&kp LC(UP_ARROW)>,
+            <&kp LC(DOWN_ARROW)>;
+
+        tick = <120>;   // 発動に必要な移動量 (大きいほど転がす量が増える。既定 20)
+        wait-ms = <300>;
+        tap-ms = <30>;
+    };
+
     // arrows {
     //     layers = <3>;
     //     bindings =
@@ -166,7 +181,7 @@
         MOUSE {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans        &trans        &click_paste  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp_to0 MB1  &mkp_to0 MB3  &mkp_to0 MB2  &trans
+&trans  &trans  &trans  &mo 7   &trans  &trans      &trans  &trans  &mkp_to0 MB1  &mkp_to0 MB3  &mkp_to0 MB2  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &kp LG(C)     &to 0         &kp LG(V)     &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                            &trans
             >;
@@ -187,6 +202,15 @@
 &trans  &trans        &trans        &trans        &trans  &trans      &trans       &trans        &trans        &trans        &trans        &trans
 &trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &trans  &trans      &bootloader  &trans        &trans        &trans        &trans        &bt BT_CLR
 &trans  &trans        &trans        &trans        &trans  &trans      &trans       &trans                                                  &bt BT_CLR_ALL
+            >;
+        };
+
+        DESKTOP {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                          &trans
             >;
         };
     };
