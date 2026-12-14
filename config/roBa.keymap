@@ -74,6 +74,21 @@
             #binding-cells = <2>;
             tapping-term-ms = <200>;
         };
+
+        // 単押し: 第2引数のキー / 長押し: 第1引数のキー
+        // 長押しで Backspace を連打したいときは「単押し→すぐ長押し」(quick-tap)
+        // 文字入力の直後は長押し判定しない (require-prior-idle) ので誤爆しにくい
+        mt_bspc: mt_bspc {
+            compatible = "zmk,behavior-hold-tap";
+            label = "MT_BSPC";
+            bindings = <&kp>, <&kp>;
+
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+        };
     };
 
     keymap {
@@ -82,7 +97,7 @@
         default_layer {
             bindings = <
 &kp Q             &kp W         &kp E         &kp R                        &kp T                                                          &kp Y        &kp U  &lt 5 I    &kp O    &kp P
-&kp A             &kp S         &kp D         &kp F                        &kp G        &kp LS(LG(S))                      &kp MINUS      &kp H        &kp J  &kp K      &kp L    &kp SQT
+&kp A             &kp S         &kp D         &kp F                        &kp G        &mt_bspc LEFT_GUI BACKSPACE                      &kp MINUS      &kp H        &kp J  &kp K      &kp L    &kp SQT
 &mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                        &kp B        &kp COLON                          &kp SEMICOLON  &kp N        &kp M  &kp COMMA  &kp DOT  &kp SLASH
 &kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt_to_layer_0 6 INT_HENKAN  &lt 2 SPACE  &lt_to_layer_0 3 INT_MUHENKAN      &kp BACKSPACE  &lt 1 ENTER                             &kp DEL
             >;
