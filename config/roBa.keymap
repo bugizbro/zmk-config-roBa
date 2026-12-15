@@ -143,13 +143,6 @@
             require-prior-idle-ms = <150>;
         };
 
-        caps_word {  // F+J  次の単語を大文字で (Caps Word)
-            bindings = <&caps_word>;
-            key-positions = <13 18>;
-            layers = <0>;
-            require-prior-idle-ms = <150>;
-        };
-
         code_fence {
             bindings = <&code_fence>;
             key-positions = <8 9>;
