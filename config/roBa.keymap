@@ -154,6 +154,7 @@
             bindings = <&kp C_AC_UNDO>;
             key-positions = <10 22>;
             require-prior-idle-ms = <150>;
+            layers = <0>;
         };
 
         COPY {
