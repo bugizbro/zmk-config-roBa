@@ -93,6 +93,13 @@
             layers = <0>;
             require-prior-idle-ms = <150>;
         };
+
+        code_fence {  // O+P  ```
+            bindings = <&code_fence>;
+            key-positions = <8 9>;
+            layers = <0>;
+            require-prior-idle-ms = <150>;
+        };
     };
 
     macros {
@@ -129,6 +136,16 @@
                 <&macro_param_1to1>, <&macro_tap &kp MACRO_PLACEHOLDER>,
                 <&macro_param_2to1>, <&macro_tap &kp MACRO_PLACEHOLDER>,
                 <&macro_tap &kp LEFT>;
+        };
+
+        // ``` を入力 (コードフェンス)
+
+        code_fence: code_fence {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <30>;
+            tap-ms = <30>;
+            bindings = <&macro_tap &kp GRAVE &kp GRAVE &kp GRAVE>;
         };
 
         // 左クリック → 少し待ってペースト (Cmd+V) → レイヤー0へ戻る
