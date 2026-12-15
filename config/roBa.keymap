@@ -29,8 +29,70 @@
     combos {
         compatible = "zmk,combos";
 
-        // ---- ここから追加 (2026-12-14) ----
         // 打鍵中の誤爆防止: 直前150ms以内にキーを押していたら発動しない
+
+        backslash {  // E+F
+            bindings = <&kp BACKSLASH>;
+            key-positions = <2 13>;
+            layers = <0>;
+            require-prior-idle-ms = <150>;
+        };
+
+        minus {  // D+F
+            bindings = <&kp MINUS>;
+            key-positions = <12 13>;
+            layers = <0>;
+            require-prior-idle-ms = <150>;
+        };
+
+        underscore {  // C+V
+            bindings = <&kp UNDERSCORE>;
+            key-positions = <24 25>;
+            layers = <0>;
+            require-prior-idle-ms = <150>;
+        };
+
+        paren_pair {  // U+I  () の中へ
+            bindings = <&pair LPAR RPAR>;
+            key-positions = <6 7>;
+            layers = <0>;
+            require-prior-idle-ms = <150>;
+        };
+
+        brace_pair {  // J+K  {} の中へ
+            bindings = <&pair LBRC RBRC>;
+            key-positions = <18 19>;
+            layers = <0>;
+            require-prior-idle-ms = <150>;
+        };
+
+        bracket_pair {  // M+,  [] の中へ
+            bindings = <&pair LBKT RBKT>;
+            key-positions = <30 31>;
+            layers = <0>;
+            require-prior-idle-ms = <150>;
+        };
+
+        squote_pair {  // I+O  '' の中へ
+            bindings = <&pair SQT SQT>;
+            key-positions = <7 8>;
+            layers = <0>;
+            require-prior-idle-ms = <150>;
+        };
+
+        dquote_pair {  // K+L  "" の中へ
+            bindings = <&pair DQT DQT>;
+            key-positions = <19 20>;
+            layers = <0>;
+            require-prior-idle-ms = <150>;
+        };
+
+        grave_pair {  // ,+.  `` の中へ
+            bindings = <&pair GRAVE GRAVE>;
+            key-positions = <31 32>;
+            layers = <0>;
+            require-prior-idle-ms = <150>;
+        };
     };
 
     macros {
@@ -56,6 +118,17 @@
                 <&mkp MACRO_PLACEHOLDER>,
                 <&macro_tap>,
                 <&to 0>;
+        };
+
+        // 2つのキーを続けて入力し、← で間に戻る (括弧ペア用)
+
+        pair: pair {
+            compatible = "zmk,behavior-macro-two-param";
+            #binding-cells = <2>;
+            bindings =
+                <&macro_param_1to1>, <&macro_tap &kp MACRO_PLACEHOLDER>,
+                <&macro_param_2to1>, <&macro_tap &kp MACRO_PLACEHOLDER>,
+                <&macro_tap &kp LEFT>;
         };
 
         // 左クリック → 少し待ってペースト (Cmd+V) → レイヤー0へ戻る
@@ -113,10 +186,10 @@
 
         FUNCTION {
             bindings = <
-&trans  &kp F7  &kp F8  &kp F9  &kp F12                               &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &trans  &trans
-&trans  &kp F4  &kp F5  &kp F6  &kp F11  &trans      &trans           &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &trans  &trans
-&trans  &kp F1  &kp F2  &kp F3  &kp F10  &trans      &kp KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &trans  &trans
-&trans  &trans  &trans  &trans  &trans   &trans      &trans           &trans                                                     &trans
+&trans  &trans           &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9                      &kp F7  &kp F8  &kp F9  &kp F12  &trans
+&trans  &trans           &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &trans      &trans  &kp F4  &kp F5  &kp F6  &kp F11  &trans
+&trans  &kp KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &trans      &trans  &kp F1  &kp F2  &kp F3  &kp F10  &trans
+&trans  &trans           &trans           &trans           &trans           &trans      &trans  &trans                           &trans
             >;
         };
 
