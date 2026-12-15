@@ -172,7 +172,7 @@
 &kp Q               &kp W         &kp E         &kp R                   &kp T                                                   &kp Y        &kp U  &kp I      &kp O    &kp P
 &kp A               &kp S         &kp D         &kp F                   &kp G        &mt_bspc LEFT_GUI ESC       &kp MINUS      &kp H        &kp J  &kp K      &kp L    &kp SQT
 &mt LEFT_CONTROL Z  &kp X         &kp C         &kp V                   &kp B        &kp COLON                   &kp SEMICOLON  &kp N        &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
-&kp LEFT_SHIFT      &kp LEFT_WIN  &kp LEFT_ALT  &lt_to_layer_0 6 LANG1  &lt 2 SPACE  &lt_to_layer_0 3 LANG2      &kp BACKSPACE  &lt 1 ENTER                             &lt_to_layer_0 4 ESCAPE
+&kp LEFT_SHIFT      &kp LEFT_WIN  &kp LEFT_ALT  &lt_to_layer_0 6 LANG1  &lt 1 SPACE  &lt_to_layer_0 3 LANG2      &kp BACKSPACE  &lt 2 ENTER                             &lt_to_layer_0 4 ESCAPE
             >;
 
             sensor-bindings = <&inc_dec_kp PG_UP PAGE_DOWN>;
@@ -189,10 +189,10 @@
 
         NUM {
             bindings = <
-&kp KP_NUMBER_0         &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp PLUS                                     &kp CARET        &kp DOLLAR    &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp AT_SIGN
-&kp PERIOD              &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp ASTERISK  &kp MINUS      &kp UNDERSCORE  &kp HASH         &kp TILDE     &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp PERCENT
-&mt LEFT_SHIFT PERCENT  &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp SLASH     &kp EQUAL      &kp PERIOD      &kp EXCLAMATION  &kp QUESTION  &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp BACKSLASH
-&trans                  &trans           &trans           &trans           &trans        &trans         &trans          &trans                                                                      &kp PIPE
+&kp PERCENT     &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp PLUS                                     &kp CARET        &kp DOLLAR    &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp AT_SIGN
+&kp PERIOD      &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp ASTERISK  &kp MINUS      &kp UNDERSCORE  &kp HASH         &kp TILDE     &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp PERCENT
+&kp KP_N0       &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp SLASH     &kp EQUAL      &kp PERIOD      &kp EXCLAMATION  &kp QUESTION  &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp BACKSLASH
+&kp LEFT_SHIFT  &trans           &trans           &trans           &trans        &trans         &trans          &trans                                                                      &kp PIPE
             >;
         };
 
@@ -209,19 +209,19 @@
 
         MOUSE {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                      &trans  &trans        &trans        &click_paste  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp_to0 MB1  &mkp_to0 MB3  &mkp_to0 MB2  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &kp LG(C)     &to 0         &kp LG(V)     &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                            &trans
+&trans  &trans  &trans  &trans  &trans                      &trans  &kp C_PREVIOUS  &trans        &kp C_NEXT    &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp_to0 MB1    &mkp_to0 MB3  &mkp_to0 MB2  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &kp LG(C)       &to 0         &kp LG(V)     &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                              &trans
             >;
         };
 
         SCROLL {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                      &trans  &kt LC(LEFT_ARROW)  &trans  &kp LC(RIGHT)  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans              &trans  &trans         &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans              &trans  &trans         &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                             &trans
+&trans  &trans  &trans  &trans  &trans                      &trans  &kt C_PREVIOUS  &trans  &kp C_NEXT     &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &kp LC(LEFT)    &trans  &kp LC(RIGHT)  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans          &trans  &trans         &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                         &trans
             >;
         };
 
