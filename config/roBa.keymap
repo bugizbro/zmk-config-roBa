@@ -14,11 +14,7 @@
     scroll-layers = <5>;
     snipe-layers = <7>;
 
-    // ジェスチャー: MOUSE レイヤーで A/S/D/F (右手は N/M/,/.) を押しながらボールを動かす
-    // bindings の順番は 右, 左, 上, 下。tick が大きいほど大きく動かさないと発動しない
-    // (動かし続けると tick ごとに繰り返し発動する)
-
-    gesture_a {  // A: Mission Control / デスクトップ切替
+    gesture_a {
         layers = <8>;
         bindings =
             <&kp LC(RIGHT)>,
@@ -30,7 +26,7 @@
         tap-ms = <20>;
     };
 
-    gesture_s {  // S: 曲送り / 音量
+    gesture_s {
         layers = <9>;
         bindings =
             <&kp C_NEXT>,
@@ -42,7 +38,7 @@
         tap-ms = <20>;
     };
 
-    gesture_d {  // D: タブ切替 / ペースト(上) / コピー(下)
+    gesture_d {
         layers = <10>;
         bindings =
             <&kp LC(TAB)>,
@@ -54,7 +50,7 @@
         tap-ms = <20>;
     };
 
-    gesture_f {  // F: 進む / 戻る / ページ先頭 / ページ末尾
+    gesture_f {
         layers = <11>;
         bindings =
             <&kp LG(RBKT)>,
@@ -70,8 +66,6 @@
 / {
     combos {
         compatible = "zmk,combos";
-
-        // 打鍵中の誤爆防止: 直前150ms以内にキーを押していたら発動しない
 
         backslash {
             bindings = <&kp BACKSLASH>;
@@ -136,7 +130,7 @@
             require-prior-idle-ms = <150>;
         };
 
-        tab {  // W+E
+        tab {
             bindings = <&kp TAB>;
             key-positions = <0 1>;
             layers = <0>;
@@ -158,7 +152,7 @@
         };
 
         copy {
-            bindings = <&kp K_COPY>;
+            bindings = <&kp LG(C)>;
             key-positions = <23 24>;
             layers = <0>;
             require-prior-idle-ms = <150>;
@@ -166,8 +160,6 @@
     };
 
     macros {
-        // マウスボタン: 押している間は押しっぱなし (ドラッグ可)、離したらレイヤー0へ戻る
-
         mkp_to0: mkp_to0 {
             compatible = "zmk,behavior-macro-one-param";
             #binding-cells = <1>;
@@ -183,15 +175,11 @@
                 <&to 0>;
         };
 
-        // レイヤー0へ戻ってから、指定したキーを入力
-
         to_layer: to_layer {
             compatible = "zmk,behavior-macro-one-param";
             #binding-cells = <1>;
             bindings = <&to 0 &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
         };
-
-        // 2つのキーを続けて入力し、← で間に戻る (括弧ペア用)
 
         pair: pair {
             compatible = "zmk,behavior-macro-two-param";
@@ -206,8 +194,6 @@
                 <&kp LEFT>;
         };
 
-        // ``` を入力 (コードフェンス)
-
         code_fence: code_fence {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -216,29 +202,15 @@
             bindings = <&macro_tap>, <&kp GRAVE &kp GRAVE &kp GRAVE>;
         };
 
-        // 左クリック → 少し待ってペースト (Cmd+V) → レイヤー0へ戻る
-
-        click_paste: click_paste {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings =
-                <&macro_wait_time 100>,
-                <&macro_tap>,
-                <&mkp MB1 &kp LG(V) &to 0>;
-        };
     };
 
     behaviors {
-        // エンコーダ: 時計回りで上スクロール / 反時計回りで下スクロール
-
         enc_scroll: enc_scroll {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
             bindings = <&msc SCRL_UP>, <&msc SCRL_DOWN>;
             tap-ms = <20>;
         };
-
-        // 長押し: 指定したレイヤー / 単押し: レイヤー0へ戻ってキーを入力
 
         lt_to_layer_0: lt_to_layer_0 {
             compatible = "zmk,behavior-hold-tap";
@@ -247,10 +219,6 @@
             #binding-cells = <2>;
             tapping-term-ms = <200>;
         };
-
-        // 単押し: 第2引数のキー / 長押し: 第1引数のキー
-        // 長押しで Backspace を連打したいときは「単押し→すぐ長押し」(quick-tap)
-        // 文字入力の直後は長押し判定しない (require-prior-idle) ので誤爆しにくい
 
         mt_bspc: mt_bspc {
             compatible = "zmk,behavior-hold-tap";
@@ -336,9 +304,6 @@
             >;
         };
 
-        // MOUSE レイヤーで H を押している間だけ有効。カーソルが低速になる (snipe-layers)
-        // クリック系は MOUSE レイヤーと同じ配置
-
         SNIPE {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans          &trans        &trans        &trans
@@ -347,8 +312,6 @@
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                              &trans
             >;
         };
-
-        // ジェスチャー用レイヤー (8-11): キーは全て透過。動作は冒頭の &trackball の gesture_* で定義
 
         GESTURE_A {
             bindings = <
