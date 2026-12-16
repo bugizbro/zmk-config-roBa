@@ -89,42 +89,42 @@
         };
 
         paren_pair {
-            bindings = <&pair LPAR RPAR>;
+            bindings = <&pair SQT SQT>;
             key-positions = <6 7>;
             layers = <0>;
             require-prior-idle-ms = <150>;
         };
 
         brace_pair {
-            bindings = <&pair LBRC RBRC>;
+            bindings = <&pair DQT DQT>;
             key-positions = <18 19>;
             layers = <0>;
             require-prior-idle-ms = <150>;
         };
 
         bracket_pair {
-            bindings = <&pair LBKT RBKT>;
+            bindings = <&pair GRAVE GRAVE>;
             key-positions = <30 31>;
             layers = <0>;
             require-prior-idle-ms = <150>;
         };
 
         squote_pair {
-            bindings = <&pair SQT SQT>;
+            bindings = <&pair LPAR RPAR>;
             key-positions = <7 8>;
             layers = <0>;
             require-prior-idle-ms = <150>;
         };
 
         dquote_pair {
-            bindings = <&pair DQT DQT>;
+            bindings = <&pair LBRC RBRC>;
             key-positions = <19 20>;
             layers = <0>;
             require-prior-idle-ms = <150>;
         };
 
         grave_pair {
-            bindings = <&pair GRAVE GRAVE>;
+            bindings = <&pair LBKT RBKT>;
             key-positions = <31 32>;
             layers = <0>;
             require-prior-idle-ms = <150>;
