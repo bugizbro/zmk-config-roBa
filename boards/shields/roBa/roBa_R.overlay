@@ -1,4 +1,5 @@
 #include "roBa.dtsi"
+#include <input/processors.dtsi>
 
 &default_transform {
     col-offset = <6>;
@@ -19,7 +20,19 @@
         status = "okay";
         compatible = "zmk,input-listener";
         device = <&trackball>;
+        input-processors = <&zip_temp_layer 5 1500>;
     };
+};
+
+&zip_temp_layer {
+    require-prior-idle-ms = <300>;
+    excluded-positions = <
+        6 8
+        11 12 13 14 15
+        17 18 19 20
+        29 30 31 32
+        34 35 36
+    >;
 };
 
 &pinctrl {
