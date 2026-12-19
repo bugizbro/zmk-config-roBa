@@ -274,10 +274,10 @@
 
         SYM {
             bindings = <
-&kp CARET       &kp AT_SIGN      &kp LEFT_BRACE   &kp LEFT_BRACKET  &kp RIGHT_BRACKET                            &kp LEFT_PARENTHESIS   &kp RIGHT_PARENTHESIS  &kp RIGHT_BRACE       &kp HASH               &kp DOLLAR
-&trans           &trans           &trans           &trans           &trans           &kp PLUS              &kp MINUS              &trans           &trans           &trans                &trans                 &trans
-&kp PERIOD       &kp EXCLAMATION  &kp TILDE        &kp PERIOD       &kp PERCENT   &kp ASTERISK   &kp SLASH       &kp EQUAL        &kp BACKSLASH  &kp UNDERSCORE        &kp PERCENT            &kp QUESTION
-&kp LEFT_SHIFT  &trans           &trans           &trans           &trans        &trans         &trans          &trans                                                                      &kp PIPE
+&kp AT_SIGN     &trans           &kp CARET        &trans            &kp DOLLAR                                   &kp BACKSLASH          &kp LEFT_PARENTHESIS   &kp RIGHT_PARENTHESIS  &kp HASH               &kp PIPE
+&trans           &trans           &trans           &kp UNDERSCORE   &kp PERCENT      &kp PLUS              &kp MINUS              &trans            &kp LEFT_BRACKET   &kp RIGHT_BRACKET     &trans                 &trans
+&trans           &kp EXCLAMATION  &kp TILDE        &kp PERIOD       &kp PERCENT   &kp ASTERISK   &trans          &kp EQUAL        &kp LEFT_BRACE   &kp RIGHT_BRACE       &trans                 &kp QUESTION
+&kp LEFT_SHIFT  &trans           &trans           &trans           &trans        &trans         &trans          &trans                                                                      &trans
             >;
         };
 
