@@ -58,27 +58,6 @@
     combos {
         compatible = "zmk,combos";
 
-        backslash {
-            bindings = <&kp BACKSLASH>;
-            key-positions = <2 13>;
-            layers = <0 1>;
-            require-prior-idle-ms = <150>;
-        };
-
-        minus {
-            bindings = <&kp MINUS>;
-            key-positions = <2 3>;
-            layers = <0 1>;
-            require-prior-idle-ms = <150>;
-        };
-
-        underscore {
-            bindings = <&kp UNDERSCORE>;
-            key-positions = <12 13>;
-            layers = <0 1>;
-            require-prior-idle-ms = <150>;
-        };
-
         paren_pair {
             bindings = <&pair SQT SQT>;
             key-positions = <6 7>;
@@ -123,7 +102,7 @@
 
         tab {
             bindings = <&kp TAB>;
-            key-positions = <0 1>;
+            key-positions = <10 11>;
             layers = <0 1>;
             require-prior-idle-ms = <180>;
         };
@@ -132,20 +111,6 @@
             bindings = <&code_fence>;
             key-positions = <8 9>;
             layers = <0 1>;
-            require-prior-idle-ms = <150>;
-        };
-
-        back {
-            bindings = <&kp C_AC_UNDO>;
-            key-positions = <10 22>;
-            require-prior-idle-ms = <150>;
-            layers = <0 1>;
-        };
-
-        copy {
-            bindings = <&kp LG(C)>;
-            key-positions = <23 24>;
-            layers = <0>;
             require-prior-idle-ms = <150>;
         };
 
@@ -295,7 +260,7 @@
 &kp F1           &kp F2           &kp F3           &kp F4           &kp F5                                &kp F6           &kp F7           &kp F8           &kp F9           &kp F10
 &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp KP_NUMBER_4  &kp KP_NUMBER_5  &trans      &trans   &kp KP_NUMBER_6  &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp KP_NUMBER_0
 &trans           &trans           &trans           &trans           &trans           &trans      &trans   &trans           &trans           &trans           &trans           &kp F11
-&trans           &trans           &trans           &trans           &trans           &trans      &kp DEL  &kp TAB                                                             &kp F12
+&trans           &trans           &trans           &trans           &trans           &trans      &trans         &trans                                                              &kp F12
             >;
 
             sensor-bindings = <&inc_dec_kp PG_UP PAGE_DOWN>;
@@ -303,10 +268,10 @@
 
         SYM {
             bindings = <
-&kp AT_SIGN     &trans           &kp CARET  &trans          &kp DOLLAR                                &kp BACKSLASH  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp HASH  &kp PIPE
-&trans          &trans           &trans     &kp UNDERSCORE  &kp PERCENT  &kp PLUS          &kp MINUS  &trans         &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &trans    &trans
-&trans          &kp EXCLAMATION  &kp TILDE  &kp PERIOD      &kp PERCENT  &kp ASTERISK      &trans     &kp EQUAL      &kp LEFT_BRACE        &kp RIGHT_BRACE        &trans    &kp QUESTION
-&kp LEFT_SHIFT  &trans           &trans     &trans          &trans       &trans            &trans     &trans                                                                &trans
+&trans          &kp SLASH        &kp MINUS      &kp PERCENT     &kp TILDE                                 &kp UNDERSCORE  &kp EQUAL             &kp PLUS               &kp ASTERISK   &trans
+&kp CARET       &kp AT_SIGN      &kp LEFT_BRACKET      &kp LEFT_PARENTHESIS  &kp SEMICOLON  &trans            &trans     &kp COLON              &kp RIGHT_PARENTHESIS  &kp RIGHT_BRACKET      &kp HASH   &kp DOLLAR
+&kp LEFT_SHIFT  &kp QUESTION     &kp LEFT_BRACE  &kp LT          &kp BACKSLASH  &trans            &trans        &kp PIPE       &kp GT                &kp RIGHT_BRACE        &kp EXCLAMATION  &kp RIGHT_SHIFT
+&trans          &trans           &trans     &trans          &trans       &trans            &trans     &trans                                                                &trans
             >;
         };
 
@@ -323,17 +288,17 @@
 
         MOUSE {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                      &trans  &kp C_PREVIOUS  &trans        &kp C_NEXT    &trans
-&trans  &mo 9   &mo 10  &mo 11  &mo 12  &trans      &trans  &mo 8   &mkp_to0 MB1    &mkp_to0 MB3  &mkp_to0 MB2  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &mo 9   &mkp_to0 MB1    &mo 11        &mo 12        &trans
+&trans  &trans  &trans  &trans  &trans                      &trans  &mo 9           &mo 10        &mo 11        &mo 12
+&mo 9   &mo 10  &mo 11  &mo 12  &trans  &trans      &trans  &mo 8   &mkp_to0 MB1    &msc SCRL_UP  &mkp_to0 MB2  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp_to0 MB1    &msc SCRL_DOWN  &trans        &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                              &trans
             >;
         };
 
         SCROLL {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                      &trans  &kp C_PREVIOUS  &trans  &kp C_NEXT     &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &kp LC(LEFT)    &trans  &kp LC(RIGHT)  &trans
+&trans  &trans  &trans  &trans  &trans                      &trans  &trans          &trans  &trans         &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans          &trans  &trans         &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans          &trans  &trans         &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                         &trans
             >;
