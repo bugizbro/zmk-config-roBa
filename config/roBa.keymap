@@ -236,7 +236,7 @@
         default_layer {
             bindings = <
 &kp Q             &kp W         &kp E         &kp R                           &kp T                                                     &kp Y        &kp U  &kp I                 &kp O    &lt_to_layer_0 5 P
-&kp A             &kp S         &kp D         &kp F                           &kp G        &mt_bspc LEFT_GUI ESCAPE      &kp MINUS      &kp H        &kp J  &mt_bspc RIGHT_ALT K  &kp L    &kp SQT
+&kp A             &kp S         &kp D         &kp F                           &kp G        &mt_bspc LEFT_GUI ESCAPE      &kp MINUS      &kp H        &kp J  &mt_bspc RCMD K       &kp L    &kp SQT
 &mt_bspc LCTRL Z  &kp X         &kp C         &kp V                           &kp B        &kp COLON                     &kp SEMICOLON  &kp N        &kp M  &kp COMMA             &kp DOT  &mt RIGHT_SHIFT SLASH
 &kp LEFT_SHIFT    &kp LEFT_WIN  &kp LEFT_ALT  &lt_to_layer_0 7 LANG_HIRAGANA  &lt 2 SPACE  &lt_to_layer_0 4 LANG2        &kp BACKSPACE  &lt 3 ENTER                                        &lt_to_layer_0 6 ESCAPE
             >;
