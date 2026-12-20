@@ -307,9 +307,9 @@
 
         SYM {
             bindings = <
-&trans          &kp PERCENT      &kp ASTERISK   &kp QUESTION    &trans                                    &trans          &kp EXCL              &kp PLUS               &kp EQUAL      &trans
-&kp CARET       &kp LEFT_BRACE   &kp LEFT_BRACKET      &kp LEFT_PARENTHESIS  &kp SEMICOLON  &trans            &trans     &kp COLON              &kp RIGHT_PARENTHESIS  &kp RIGHT_BRACKET      &kp RIGHT_BRACE  &kp DOLLAR
-&kp LEFT_SHIFT  &kp AMPS         &kp AT_SIGN     &kp MINUS       &kp TILDE      &trans            &trans        &kp BACKSLASH    &kp UNDERSCORE        &kp HASH               &kp PIPE         &kp RIGHT_SHIFT
+&trans          &kp AMPS         &kp LEFT_PARENTHESIS  &kp EXCL        &trans                                    &trans          &kp QUESTION          &kp RIGHT_PARENTHESIS  &kp PIPE       &trans
+&kp CARET       &kp AT_SIGN      &kp LEFT_BRACKET      &kp UNDERSCORE        &kp SEMICOLON  &trans            &trans     &kp COLON              &kp MINUS              &kp RIGHT_BRACKET      &kp HASH         &kp DOLLAR
+&kp LEFT_SHIFT  &kp PERCENT      &kp LEFT_BRACE  &kp ASTERISK    &kp TILDE      &trans            &trans        &kp BACKSLASH    &kp PLUS              &kp RIGHT_BRACE        &kp EQUAL        &kp RIGHT_SHIFT
 &trans          &trans           &trans     &trans          &trans       &trans            &trans     &trans                                                                &trans
             >;
         };
@@ -326,7 +326,7 @@
 
         ARROW {
             bindings = <
-&trans          &trans           &trans          &trans                   &trans                       &trans          &trans          &kp HOME      &kp END          &trans
+&trans          &trans           &trans          &trans                   &trans                       &trans          &kp TAB         &kp HOME      &kp END          &trans
 &kp LEFT_CONTROL  &kp LEFT_SHIFT   &kp LCMD        &kp LEFT_ALT             &trans   &trans      &trans  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT_ARROW  &trans
 &trans          &trans           &trans          &trans                   &trans   &trans      &trans  &trans          &trans          &trans        &trans           &trans
 &trans          &trans           &trans          &trans                   &trans   &trans      &trans  &trans                                                         &trans
@@ -338,17 +338,17 @@
         MOUSE {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans           &trans        &mkp MB1      &mkp MB2
-&mo 10   &mo 11  &mo 12  &mo 13  &trans  &trans      &trans  &mo 9   &mkp_to0 MB1    &mkp MB5          &mkp_to0 MB2  &trans
-&trans  &trans  &mkp MB4       &mkp MB5          &trans  &trans      &trans  &trans  &mkp MB1        &mkp MB4        &trans        &trans
+&kp LEFT_CONTROL  &kp LEFT_SHIFT  &kp LCMD  &kp LEFT_ALT  &mkp MB5  &trans      &trans  &trans  &mkp_to0 MB1    &mkp MB5          &mkp_to0 MB2  &trans
+&mo 10  &mo 11  &mo 12         &mo 13            &mkp MB4  &trans      &trans  &trans  &mkp MB1        &mkp MB4        &mo 9         &trans
 &trans  &trans  &trans  &trans  &mo 9   &trans      &trans  &trans                                              &trans
             >;
         };
 
         SCROLL {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                      &trans  &trans          &trans  &trans         &trans
-&kp LCTRL  &kp LEFT_SHIFT  &kp LEFT_GUI  &kp LEFT_ALT  &trans  &trans      &trans  &trans  &mkp_to0 MB1    &trans  &mkp_to0 MB2   &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans          &trans  &trans         &trans
+&trans     &trans  &trans  &trans  &trans                      &trans  &trans          &trans  &trans         &trans
+&kp LCTRL  &kp LEFT_SHIFT  &kp LEFT_GUI  &kp LEFT_ALT  &mkp MB5  &trans      &trans  &trans  &mkp_to0 MB1    &trans  &mkp_to0 MB2   &trans
+&trans     &trans  &trans    &trans    &mkp MB4  &trans      &trans  &trans  &trans          &trans  &trans         &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                         &trans
             >;
         };
