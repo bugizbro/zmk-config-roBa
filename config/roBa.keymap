@@ -596,7 +596,7 @@
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans           &mkp MB5      &mkp MB1      &mkp MB2
 &kp LEFT_CONTROL  &kp LEFT_SHIFT  &kp LCMD  &kp LEFT_ALT  &mkp MB5  &trans      &trans  &trans  &mkp_to0 MB1    &mkp MB4          &mkp_to0 MB2  &trans
 &mo 12  &mo 13  &mo 14         &mo 15            &mkp MB4  &trans      &trans  &trans  &mkp MB1        &mkp MB1        &mo 11        &trans
-&trans  &trans  &trans  &trans  &mo 11  &trans      &trans  &trans                                              &trans
+&trans  &trans  &trans  &mo 11  &trans  &trans      &trans  &trans                                              &trans
             >;
         };
 
