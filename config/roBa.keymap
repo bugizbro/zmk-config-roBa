@@ -58,45 +58,95 @@
     combos {
         compatible = "zmk,combos";
 
+        // Symbol pairs: layers <0> send US keycodes (macOS), the *_win copies
+        // on layer <1> send the same characters for a Windows PC set to JIS.
         paren_pair {
             bindings = <&pair SQT SQT>;
             key-positions = <6 7>;
-            layers = <0 1>;
+            layers = <0>;
             require-prior-idle-ms = <150>;
         };
 
         brace_pair {
             bindings = <&pair DQT DQT>;
             key-positions = <18 19>;
-            layers = <0 1>;
+            layers = <0>;
             require-prior-idle-ms = <150>;
         };
 
         bracket_pair {
             bindings = <&pair GRAVE GRAVE>;
             key-positions = <30 31>;
-            layers = <0 1>;
+            layers = <0>;
             require-prior-idle-ms = <150>;
         };
 
         squote_pair {
             bindings = <&pair LPAR RPAR>;
             key-positions = <7 8>;
-            layers = <0 1>;
+            layers = <0>;
             require-prior-idle-ms = <72>;
         };
 
         dquote_pair {
             bindings = <&pair LBRC RBRC>;
             key-positions = <19 20>;
-            layers = <0 1>;
+            layers = <0>;
             require-prior-idle-ms = <150>;
         };
 
         grave_pair {
             bindings = <&pair LBKT RBKT>;
             key-positions = <31 32>;
-            layers = <0 1>;
+            layers = <0>;
+            require-prior-idle-ms = <150>;
+        };
+
+        // JIS: ' = Shift+7
+        paren_pair_win {
+            bindings = <&pair LS(N7) LS(N7)>;
+            key-positions = <6 7>;
+            layers = <1>;
+            require-prior-idle-ms = <150>;
+        };
+
+        // JIS: " = Shift+2
+        brace_pair_win {
+            bindings = <&pair LS(N2) LS(N2)>;
+            key-positions = <18 19>;
+            layers = <1>;
+            require-prior-idle-ms = <150>;
+        };
+
+        // JIS: ` = Shift+@ (US [ position)
+        bracket_pair_win {
+            bindings = <&pair LS(LBKT) LS(LBKT)>;
+            key-positions = <30 31>;
+            layers = <1>;
+            require-prior-idle-ms = <150>;
+        };
+
+        // JIS: ( ) = Shift+8 / Shift+9
+        squote_pair_win {
+            bindings = <&pair LS(N8) LS(N9)>;
+            key-positions = <7 8>;
+            layers = <1>;
+            require-prior-idle-ms = <72>;
+        };
+
+        // JIS: { } = Shift+[ (US ] position) / Shift+] (Non-US # position)
+        dquote_pair_win {
+            bindings = <&pair LS(RBKT) LS(NUHS)>;
+            key-positions = <19 20>;
+            layers = <1>;
+            require-prior-idle-ms = <150>;
+        };
+
+        // JIS: [ ] = US ] position / Non-US # position
+        grave_pair_win {
+            bindings = <&pair RBKT NUHS>;
+            key-positions = <31 32>;
+            layers = <1>;
             require-prior-idle-ms = <150>;
         };
 
@@ -110,7 +160,14 @@
         code_fence {
             bindings = <&code_fence>;
             key-positions = <8 9>;
-            layers = <0 1>;
+            layers = <0>;
+            require-prior-idle-ms = <150>;
+        };
+
+        code_fence_win {
+            bindings = <&code_fence_jis>;
+            key-positions = <8 9>;
+            layers = <1>;
             require-prior-idle-ms = <150>;
         };
 
@@ -177,6 +234,15 @@
             wait-ms = <30>;
             tap-ms = <30>;
             bindings = <&macro_tap>, <&kp GRAVE &kp GRAVE &kp GRAVE>;
+        };
+
+        // ``` for a Windows PC set to JIS (` = Shift+@).
+        code_fence_jis: code_fence_jis {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <30>;
+            tap-ms = <30>;
+            bindings = <&macro_tap>, <&kp LS(LBKT) &kp LS(LBKT) &kp LS(LBKT)>;
         };
     };
 
@@ -260,6 +326,62 @@
             #binding-cells = <2>;
             tapping-term-ms = <180>;
         };
+
+        // Windows PC set to JIS: these send, with and without Shift, the same
+        // characters the US keycodes give on macOS. bindings = <unshifted>, <with Shift>;
+        // Shift is held back from the second one (it adds its own LS() when needed).
+        jis_minus: jis_minus { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>;
+            bindings = <&kp MINUS>, <&kp LS(INT1)>; mods = <(MOD_LSFT|MOD_RSFT)>; };     // - _
+        jis_equal: jis_equal { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>;
+            bindings = <&kp LS(MINUS)>, <&kp LS(SEMI)>; mods = <(MOD_LSFT|MOD_RSFT)>; }; // = +
+        jis_semi: jis_semi { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>;
+            bindings = <&kp SEMI>, <&kp SQT>; mods = <(MOD_LSFT|MOD_RSFT)>; };            // ; :
+        jis_colon: jis_colon { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>;
+            bindings = <&kp SQT>, <&kp SQT>; mods = <(MOD_LSFT|MOD_RSFT)>; };             // : :
+        jis_sqt: jis_sqt { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>;
+            bindings = <&kp LS(N7)>, <&kp LS(N2)>; mods = <(MOD_LSFT|MOD_RSFT)>; };      // ' "
+        jis_caret: jis_caret { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>;
+            bindings = <&kp EQUAL>, <&kp EQUAL>; mods = <(MOD_LSFT|MOD_RSFT)>; };         // ^ ^
+        jis_at: jis_at { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>;
+            bindings = <&kp LBKT>, <&kp LBKT>; mods = <(MOD_LSFT|MOD_RSFT)>; };           // @ @
+        jis_bslh: jis_bslh { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>;
+            bindings = <&kp INT1>, <&kp LS(INT3)>; mods = <(MOD_LSFT|MOD_RSFT)>; };       // \ |
+        jis_n2: jis_n2 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>;
+            bindings = <&kp N2>, <&kp LBKT>; mods = <(MOD_LSFT|MOD_RSFT)>; };             // 2 @
+        jis_n7: jis_n7 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>;
+            bindings = <&kp N7>, <&kp LS(N6)>; mods = <(MOD_LSFT|MOD_RSFT)>; };           // 7 &
+        jis_n8: jis_n8 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>;
+            bindings = <&kp N8>, <&kp LS(SQT)>; mods = <(MOD_LSFT|MOD_RSFT)>; };          // 8 *
+        jis_n9: jis_n9 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>;
+            bindings = <&kp N9>, <&kp LS(N8)>; mods = <(MOD_LSFT|MOD_RSFT)>; };           // 9 (
+        jis_n0: jis_n0 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>;
+            bindings = <&kp N0>, <&kp LS(N9)>; mods = <(MOD_LSFT|MOD_RSFT)>; };           // 0 )
+
+        // hmr with the JIS ' " key as the tap. Use as &hmr_jis_sqt MOD 0.
+        hmr_jis_sqt: hmr_jis_sqt {
+            compatible = "zmk,behavior-hold-tap";
+            bindings = <&kp>, <&jis_sqt>;
+
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+            hold-trigger-key-positions = <0 1 2 3 4 10 11 12 13 14 15 22 23 24 25 26 27 34 35 36 37 38 39 40 41 42>;
+            hold-trigger-on-release;
+        };
+
+        // mt_280ms with a JIS number key as the tap. Use as &mt_jis_nX MOD 0.
+        mt_jis_n2: mt_jis_n2 { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
+            flavor = "hold-preferred"; tapping-term-ms = <280>; bindings = <&kp>, <&jis_n2>; };
+        mt_jis_n7: mt_jis_n7 { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
+            flavor = "hold-preferred"; tapping-term-ms = <280>; bindings = <&kp>, <&jis_n7>; };
+        mt_jis_n8: mt_jis_n8 { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
+            flavor = "hold-preferred"; tapping-term-ms = <280>; bindings = <&kp>, <&jis_n8>; };
+        mt_jis_n9: mt_jis_n9 { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
+            flavor = "hold-preferred"; tapping-term-ms = <280>; bindings = <&kp>, <&jis_n9>; };
+        mt_jis_n0: mt_jis_n0 { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
+            flavor = "hold-preferred"; tapping-term-ms = <280>; bindings = <&kp>, <&jis_n0>; };
     };
 
     conditional_layers {
@@ -268,6 +390,24 @@
         cond_sys {
             if-layers = <2 3>;
             then-layer = <4>;
+        };
+
+        // Windows (JIS) versions of NUM / SYM / SYS. They sit at the end of the
+        // keymap so the other layer numbers do not move. SYS_WIN is a copy of SYS
+        // that keeps SYS on top of NUM_JIS / SYM_JIS when NUM and SYM are both held.
+        cond_num_jis {
+            if-layers = <1 2>;
+            then-layer = <14>;
+        };
+
+        cond_sym_jis {
+            if-layers = <1 3>;
+            then-layer = <15>;
+        };
+
+        cond_sys_win {
+            if-layers = <1 2 3>;
+            then-layer = <16>;
         };
     };
 
@@ -285,11 +425,13 @@
             sensor-bindings = <&enc_scroll>;
         };
 
+        // Windows PC set to JIS: the symbol keys of the default layer, JIS versions
+        // (with Shift too: - _  ' "  ; :). Letters, , . / are the same on JIS.
         WINDOWS {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &jis_minus  &trans  &trans  &trans  &trans  &hmr_jis_sqt RCTRL 0
+&trans  &trans  &trans  &trans  &trans  &jis_colon  &jis_semi   &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                          &trans
             >;
         };
@@ -405,6 +547,38 @@
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                          &trans
             >;
+        };
+
+        // 14: NUM on a Windows PC set to JIS (WINDOWS + NUM, cond_num_jis).
+        // Only the keys whose character differs from US, with or without Shift.
+        NUM_JIS {
+            bindings = <
+&trans  &trans                     &trans  &trans  &trans                      &trans  &trans                      &trans                      &trans                        &trans
+&trans  &mt_jis_n2 LEFT_SHIFT 0    &trans  &trans  &trans  &trans      &trans  &trans  &mt_jis_n7 RIGHT_ALT 0  &mt_jis_n8 RIGHT_GUI 0  &mt_jis_n9 RIGHT_SHIFT 0  &mt_jis_n0 RCTRL 0
+&trans  &trans                     &trans  &jis_minus  &trans  &trans  &trans  &trans  &kp LS(SEMI)            &kp LS(SQT)             &jis_equal                &trans
+&trans  &trans                     &trans  &trans  &trans  &trans      &trans  &trans                                                                                &trans
+            >;
+        };
+
+        // 15: SYM on a Windows PC set to JIS (WINDOWS + SYM, cond_sym_jis).
+        SYM_JIS {
+            bindings = <
+&trans      &kp LS(N6)  &kp LS(N8)    &trans      &trans                              &trans      &trans      &kp LS(N9)    &kp LS(INT3)  &trans
+&jis_caret  &jis_at     &kp RBKT      &kp LS(INT1)  &jis_semi    &trans      &trans  &jis_colon  &jis_minus  &kp NUHS      &trans        &trans
+&trans      &trans      &kp LS(RBKT)  &kp LS(SQT)   &kp LS(EQUAL)  &trans    &trans  &jis_bslh   &kp LS(SEMI)  &kp LS(NUHS)  &jis_equal  &trans
+&trans      &trans      &trans        &trans        &trans       &trans      &trans  &trans                                                &trans
+            >;
+        };
+
+        // 16: copy of SYS, kept above NUM_JIS / SYM_JIS (WINDOWS + NUM + SYM, cond_sys_win).
+        SYS_WIN {
+            bindings = <
+&trans  &kp C_BRI_UP  &kp C_VOL_UP  &trans  &trans                                  &trans  &trans  &trans  &trans  &trans
+&kp LC(Z)      &kp C_BRI_DN  &kp C_VOL_DN  &kp C_AC_UNDO  &trans  &trans                  &trans  &trans  &trans  &trans  &trans  &trans
+&kp LC(Y)      &trans      &kp C_MUTE  &kp C_AC_REDO  &trans  &trans                  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans                                  &trans
+            >;
+            display-name = "SYS_WIN";
         };
     };
 };
