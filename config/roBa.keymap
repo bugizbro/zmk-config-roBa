@@ -267,7 +267,7 @@
 
         cond_sys {
             if-layers = <2 3>;
-            then-layer = <3>;
+            then-layer = <4>;
         };
     };
 
@@ -316,8 +316,8 @@
 
         SYS {
             bindings = <
-&trans  &kp C_VOL_DN  &kp C_BRI_UP  &trans  &trans                                  &trans  &rgb_ug RGB_HUI  &rgb_ug RGB_SAI  &rgb_ug RGB_BRI  &trans
-&kp LC(Z)      &kp C_VOL_DN  &kp C_BRI_DN  &kp C_AC_UNDO  &trans  &trans                  &trans  &trans  &rgb_ug RGB_HUD  &rgb_ug RGB_SAD  &rgb_ug RGB_BRD  &trans
+&trans  &kp C_VOL_DN  &kp C_BRI_UP  &trans  &trans                                  &trans  &trans  &trans  &trans  &trans
+&kp LC(Z)      &kp C_VOL_DN  &kp C_BRI_DN  &kp C_AC_UNDO  &trans  &trans                  &trans  &trans  &trans  &trans  &trans  &trans
 &kp LC(Y)      &kp C_MUTE  &trans  &kp C_AC_REDO  &trans  &trans                  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans                                  &trans
             >;
