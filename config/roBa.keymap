@@ -384,11 +384,15 @@
             bindings = <&kp>, <&kp>;
         };
 
+        // Thumb Space (NUM) / Enter (SYM). Any other key pressed while held means
+        // the layer, even if the thumb is released first. Pressed within 150 ms of
+        // the previous key (fast typing), it is always Space / Enter.
         lt_180ms: lt_180ms {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            flavor = "tap-preferred";
+            flavor = "hold-preferred";
             tapping-term-ms = <180>;
+            require-prior-idle-ms = <150>;
             bindings = <&mo>, <&kp>;
         };
 
