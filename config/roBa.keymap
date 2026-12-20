@@ -10,11 +10,11 @@
 };
 
 &trackball {
-    scroll-layers = <7>;
-    snipe-layers = <9>;
+    scroll-layers = <9>;
+    snipe-layers = <11>;
 
     gesture_a {
-        layers = <10>;
+        layers = <12>;
         bindings =
             <&kp LC(RIGHT)>,
             <&kp LC(LEFT)>,
@@ -27,7 +27,7 @@
     };
 
     gesture_s {
-        layers = <11>;
+        layers = <13>;
         bindings = <&kp C_VOL_UP>, <&kp C_VOL_DN>, <&kp C_BRI_UP>, <&kp C_BRI_DN>;
 
         tick = <60>;
@@ -36,7 +36,7 @@
     };
 
     gesture_d {
-        layers = <12>;
+        layers = <14>;
         bindings = <&kp LC(TAB)>, <&kp LC(LS(TAB))>, <&kp LG(V)>, <&kp LG(C)>;
 
         tick = <200>;
@@ -45,7 +45,7 @@
     };
 
     gesture_f {
-        layers = <13>;
+        layers = <15>;
         bindings = <&kp LG(RBKT)>, <&kp LG(LBKT)>, <&kp LG(UP)>, <&kp LG(DOWN)>;
 
         tick = <200>;
@@ -206,13 +206,13 @@
                 <&macro_release>,
                 <&mkp MACRO_PLACEHOLDER>,
                 <&macro_tap>,
-                <&mo 6>;
+                <&mo 8>;
         };
 
         to_layer: to_layer {
             compatible = "zmk,behavior-macro-one-param";
             #binding-cells = <1>;
-            bindings = <&mo 6 &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
+            bindings = <&mo 8 &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
         };
 
         pair: pair {
@@ -388,26 +388,20 @@
         compatible = "zmk,conditional-layers";
 
         cond_sys {
-            if-layers = <2 3>;
-            then-layer = <4>;
+            if-layers = <2 4>;
+            then-layer = <6>;
         };
 
-        // Windows (JIS) versions of NUM / SYM / SYS. They sit at the end of the
-        // keymap so the other layer numbers do not move. SYS_WIN is a copy of SYS
-        // that keeps SYS on top of NUM_JIS / SYM_JIS when NUM and SYM are both held.
+        // Windows (JIS) versions of NUM / SYM. Each sits right above its US layer,
+        // so SYS and the pointing layers stay on top as on macOS.
         cond_num_jis {
             if-layers = <1 2>;
-            then-layer = <14>;
+            then-layer = <3>;
         };
 
         cond_sym_jis {
-            if-layers = <1 3>;
-            then-layer = <15>;
-        };
-
-        cond_sys_win {
-            if-layers = <1 2 3>;
-            then-layer = <16>;
+            if-layers = <1 4>;
+            then-layer = <5>;
         };
     };
 
@@ -419,7 +413,7 @@
 &kp Q             &kp W         &kp E         &kp R                           &kp T                                                     &kp Y        &kp U  &kp I       &kp O    &kp P
 &hml LCTRL A      &hml LEFT_SHIFT S  &hml RCMD D  &hml LEFT_ALT F             &kp G        &trans                        &kp MINUS      &kp H        &hmr RALT J  &hmr RCMD K  &hmr RIGHT_SHIFT L  &hmr RCTRL SQT
 &kp Z                  &kp X         &kp C         &kp V                           &kp B        &kp COLON                     &kp SEMICOLON  &kp N        &kp M    &kp COMMA   &kp DOT  &kp SLASH
-&kp LC(LG(LEFT_SHIFT))  &kp LEFT_WIN  &lt_to_layer_0_180ms 7 ESCAPE  &lt_to_layer_0 5 LANG1          &lt_180ms 2 SPACE  &lt_to_layer_0 8 LANG2        &kp BACKSPACE  &lt_180ms 3 ENTER                        &lt_to_layer_0_180ms 7 ESCAPE
+&kp LC(LG(LEFT_SHIFT))  &kp LEFT_WIN  &lt_to_layer_0_180ms 9 ESCAPE  &lt_to_layer_0 7 LANG1          &lt_180ms 2 SPACE  &lt_to_layer_0 10 LANG2       &kp BACKSPACE  &lt_180ms 4 ENTER                        &lt_to_layer_0_180ms 9 ESCAPE
             >;
 
             sensor-bindings = <&enc_scroll>;
@@ -447,6 +441,17 @@
             sensor-bindings = <&inc_dec_kp PG_UP PAGE_DOWN>;
         };
 
+        // 3: NUM on a Windows PC set to JIS (WINDOWS + NUM, cond_num_jis).
+        // Only the keys whose character differs from US, with or without Shift.
+        NUM_JIS {
+            bindings = <
+&trans  &trans                     &trans  &trans  &trans                      &trans  &trans                      &trans                      &trans                        &trans
+&trans  &mt_jis_n2 LEFT_SHIFT 0    &trans  &trans  &trans  &trans      &trans  &trans  &mt_jis_n7 RIGHT_ALT 0  &mt_jis_n8 RIGHT_GUI 0  &mt_jis_n9 RIGHT_SHIFT 0  &mt_jis_n0 RCTRL 0
+&trans  &trans                     &trans  &jis_minus  &trans  &trans  &trans  &trans  &kp LS(SEMI)            &kp LS(SQT)             &jis_equal                &trans
+&trans  &trans                     &trans  &trans  &trans  &trans      &trans  &trans                                                                                &trans
+            >;
+        };
+
         SYM {
             bindings = <
 &trans          &kp AMPS         &kp LEFT_PARENTHESIS  &kp EXCL        &trans                                    &trans          &kp QUESTION          &kp RIGHT_PARENTHESIS  &kp PIPE       &trans
@@ -456,6 +461,17 @@
             >;
         };
 
+        // 5: SYM on a Windows PC set to JIS (WINDOWS + SYM, cond_sym_jis).
+        SYM_JIS {
+            bindings = <
+&trans      &kp LS(N6)  &kp LS(N8)    &trans      &trans                              &trans      &trans      &kp LS(N9)    &kp LS(INT3)  &trans
+&jis_caret  &jis_at     &kp RBKT      &kp LS(INT1)  &jis_semi    &trans      &trans  &jis_colon  &jis_minus  &kp NUHS      &trans        &trans
+&trans      &trans      &kp LS(RBKT)  &kp LS(SQT)   &kp LS(EQUAL)  &trans    &trans  &jis_bslh   &kp LS(SEMI)  &kp LS(NUHS)  &jis_equal  &trans
+&trans      &trans      &trans        &trans        &trans       &trans      &trans  &trans                                                &trans
+            >;
+        };
+
+        // 6: conditional (NUM + SYM). Above NUM_JIS / SYM_JIS, so it works on Windows too.
         SYS {
             bindings = <
 &trans  &kp C_BRI_UP  &kp C_VOL_UP  &trans  &trans                                  &trans  &trans  &trans  &trans  &trans
@@ -481,8 +497,8 @@
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans           &trans        &mkp MB1      &mkp MB2
 &kp LEFT_CONTROL  &kp LEFT_SHIFT  &kp LCMD  &kp LEFT_ALT  &mkp MB5  &trans      &trans  &trans  &mkp_to0 MB1    &mkp MB5          &mkp_to0 MB2  &trans
-&mo 10  &mo 11  &mo 12         &mo 13            &mkp MB4  &trans      &trans  &trans  &mkp MB1        &mkp MB4        &mo 9         &trans
-&trans  &trans  &trans  &trans  &mo 9   &trans      &trans  &trans                                              &trans
+&mo 12  &mo 13  &mo 14         &mo 15            &mkp MB4  &trans      &trans  &trans  &mkp MB1        &mkp MB4        &mo 11        &trans
+&trans  &trans  &trans  &trans  &mo 11  &trans      &trans  &trans                                              &trans
             >;
         };
 
@@ -547,38 +563,6 @@
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                          &trans
             >;
-        };
-
-        // 14: NUM on a Windows PC set to JIS (WINDOWS + NUM, cond_num_jis).
-        // Only the keys whose character differs from US, with or without Shift.
-        NUM_JIS {
-            bindings = <
-&trans  &trans                     &trans  &trans  &trans                      &trans  &trans                      &trans                      &trans                        &trans
-&trans  &mt_jis_n2 LEFT_SHIFT 0    &trans  &trans  &trans  &trans      &trans  &trans  &mt_jis_n7 RIGHT_ALT 0  &mt_jis_n8 RIGHT_GUI 0  &mt_jis_n9 RIGHT_SHIFT 0  &mt_jis_n0 RCTRL 0
-&trans  &trans                     &trans  &jis_minus  &trans  &trans  &trans  &trans  &kp LS(SEMI)            &kp LS(SQT)             &jis_equal                &trans
-&trans  &trans                     &trans  &trans  &trans  &trans      &trans  &trans                                                                                &trans
-            >;
-        };
-
-        // 15: SYM on a Windows PC set to JIS (WINDOWS + SYM, cond_sym_jis).
-        SYM_JIS {
-            bindings = <
-&trans      &kp LS(N6)  &kp LS(N8)    &trans      &trans                              &trans      &trans      &kp LS(N9)    &kp LS(INT3)  &trans
-&jis_caret  &jis_at     &kp RBKT      &kp LS(INT1)  &jis_semi    &trans      &trans  &jis_colon  &jis_minus  &kp NUHS      &trans        &trans
-&trans      &trans      &kp LS(RBKT)  &kp LS(SQT)   &kp LS(EQUAL)  &trans    &trans  &jis_bslh   &kp LS(SEMI)  &kp LS(NUHS)  &jis_equal  &trans
-&trans      &trans      &trans        &trans        &trans       &trans      &trans  &trans                                                &trans
-            >;
-        };
-
-        // 16: copy of SYS, kept above NUM_JIS / SYM_JIS (WINDOWS + NUM + SYM, cond_sys_win).
-        SYS_WIN {
-            bindings = <
-&trans  &kp C_BRI_UP  &kp C_VOL_UP  &trans  &trans                                  &trans  &trans  &trans  &trans  &trans
-&kp LC(Z)      &kp C_BRI_DN  &kp C_VOL_DN  &kp C_AC_UNDO  &trans  &trans                  &trans  &trans  &trans  &trans  &trans  &trans
-&kp LC(Y)      &trans      &kp C_MUTE  &kp C_AC_REDO  &trans  &trans                  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans                                  &trans
-            >;
-            display-name = "SYS_WIN";
         };
     };
 };

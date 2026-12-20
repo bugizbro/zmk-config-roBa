@@ -20,8 +20,8 @@
         status = "okay";
         compatible = "zmk,input-listener";
         device = <&trackball>;
-        // 6 = MOUSE layer. Update this when layers are added or reordered in roBa.keymap.
-        input-processors = <&zip_temp_layer 6 1500>;
+        // 8 = MOUSE layer. Update this when layers are added or reordered in roBa.keymap.
+        input-processors = <&zip_temp_layer 8 1500>;
     };
 };
 
