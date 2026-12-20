@@ -20,18 +20,19 @@
         status = "okay";
         compatible = "zmk,input-listener";
         device = <&trackball>;
-        input-processors = <&zip_temp_layer 5 1500>;
+        // 6 = MOUSE layer. Update this when layers are added or reordered in roBa.keymap.
+        input-processors = <&zip_temp_layer 6 1500>;
     };
 };
 
 &zip_temp_layer {
     require-prior-idle-ms = <800>;
     excluded-positions = <
-        6 8
-        11 12 13 14 15
+        6 8 9
+        10 11 12 13 14 15
         17 18 19 20
         29 30 31 32
-        34 35 36
+        34 35 36 38
     >;
 };
 
