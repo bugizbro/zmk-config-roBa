@@ -338,8 +338,8 @@
         MOUSE {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans           &trans        &mkp MB1      &mkp MB2
-&mo 10   &mo 11  &mo 12  &mo 13  &trans  &trans      &trans  &mo 9   &mkp_to0 MB1    &msc SCRL_DOWN  &mkp_to0 MB2  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp_to0 MB1    &msc SCRL_UP    &trans        &trans
+&mo 10   &mo 11  &mo 12  &mo 13  &trans  &trans      &trans  &mo 9   &mkp_to0 MB1    &kp C_AC_FORWARD  &mkp_to0 MB2  &trans
+&trans  &trans  &kp C_AC_BACK  &kp C_AC_FORWARD  &trans  &trans      &trans  &trans  &mkp_to0 MB1    &kp C_AC_BACK   &trans        &trans
 &trans  &trans  &trans  &trans  &mo 9   &trans      &trans  &trans                                              &trans
             >;
         };
