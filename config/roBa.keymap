@@ -68,8 +68,9 @@
             require-prior-idle-ms = <150>;
         };
 
+        // J+K: tap "" / hold RALT+RCMD (J and K's home row mods together)
         brace_pair {
-            bindings = <&pair DQT DQT>;
+            bindings = <&ht_dq_pair RA(RGUI) 0>;
             key-positions = <18 19>;
             layers = <0>;
             require-prior-idle-ms = <150>;
@@ -89,8 +90,9 @@
             require-prior-idle-ms = <72>;
         };
 
+        // K+L: tap {} / hold RCMD+RSHIFT
         dquote_pair {
-            bindings = <&pair LBRC RBRC>;
+            bindings = <&ht_brc_pair RS(RGUI) 0>;
             key-positions = <19 20>;
             layers = <0>;
             require-prior-idle-ms = <150>;
@@ -111,9 +113,9 @@
             require-prior-idle-ms = <150>;
         };
 
-        // JIS: " = Shift+2
+        // JIS: " = Shift+2. Hold: RALT+RCMD as on macOS.
         brace_pair_win {
-            bindings = <&pair LS(N2) LS(N2)>;
+            bindings = <&ht_dq_pair_jis RA(RGUI) 0>;
             key-positions = <18 19>;
             layers = <1>;
             require-prior-idle-ms = <150>;
@@ -137,7 +139,7 @@
 
         // JIS: { } = Shift+[ (US ] position) / Shift+] (Non-US # position)
         dquote_pair_win {
-            bindings = <&pair LS(RBKT) LS(NUHS)>;
+            bindings = <&ht_brc_pair_jis RS(RGUI) 0>;
             key-positions = <19 20>;
             layers = <1>;
             require-prior-idle-ms = <150>;
@@ -151,8 +153,9 @@
             require-prior-idle-ms = <150>;
         };
 
+        // D+F: tap Tab / hold RCMD+LALT (D and F's home row mods together)
         tab {
-            bindings = <&kp TAB>;
+            bindings = <&ht_kp LA(RGUI) TAB>;
             key-positions = <12 13>;
             layers = <0 1>;
             require-prior-idle-ms = <180>;
@@ -186,8 +189,9 @@
             require-prior-idle-ms = <150>;
         };
 
+        // S+D: tap Shift+Tab / hold LSHIFT+RCMD
         shift_tab {
-            bindings = <&kp LS(TAB)>;
+            bindings = <&ht_kp LS(RGUI) LS(TAB)>;
             key-positions = <11 12>;
             layers = <0 1>;
             require-prior-idle-ms = <150>;
@@ -260,6 +264,57 @@
             wait-ms = <30>;
             tap-ms = <30>;
             bindings = <&macro_tap>, <&kp LS(LBKT) &kp LS(LBKT) &kp LS(LBKT)>;
+        };
+
+        // Pair macros without params, for the tap side of the ht_*_pair hold-taps
+        // (same output as &pair X Y: X, Y, then LEFT).
+        dq_pair: dq_pair {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kp DQT &kp DQT &kp LEFT>;
+        };
+
+        brc_pair: brc_pair {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kp LBRC &kp RBRC &kp LEFT>;
+        };
+
+        // JIS: " = Shift+2
+        dq_pair_jis: dq_pair_jis {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kp LS(N2) &kp LS(N2) &kp LEFT>;
+        };
+
+        // JIS: { } = Shift+[ (US ] position) / Shift+] (Non-US # position)
+        brc_pair_jis: brc_pair_jis {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kp LS(RBKT) &kp LS(NUHS) &kp LEFT>;
+        };
+
+        // Light the LED in the current OS mode color for 1 s: holds MODE_MAC (16),
+        // which shows green, or MODE_WIN (17, cond_mode_win) in Windows mode, purple.
+        // Colors are set in roBa_R.conf (CONFIG_RGBLED_WIDGET_LAYER_*_COLOR).
+        ind_mode: ind_mode {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings =
+                <&macro_press &mo 16>,
+                <&macro_wait_time 1000>,
+                <&macro_release &mo 16>;
+        };
+
+        // Toggle WINDOWS (layer 1), then show the new mode color.
+        tog_win: tog_win {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings =
+                <&macro_tap &tog 1>,
+                <&macro_press &mo 16>,
+                <&macro_wait_time 1000>,
+                <&macro_release &mo 16>;
         };
     };
 
@@ -399,6 +454,20 @@
             flavor = "hold-preferred"; tapping-term-ms = <280>; bindings = <&kp>, <&jis_n9>; };
         mt_jis_n0: mt_jis_n0 { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
             flavor = "hold-preferred"; tapping-term-ms = <280>; bindings = <&kp>, <&jis_n0>; };
+
+        // Combos on two neighbouring home row mods: tap = the combo's own output,
+        // hold = both keys' mods (hold param, e.g. RA(RGUI)). Same term as hml/hmr.
+        // ht_kp: tap is a keycode. ht_*_pair: tap is a pair macro (tap param unused, 0).
+        ht_kp: ht_kp { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
+            flavor = "balanced"; tapping-term-ms = <280>; bindings = <&kp>, <&kp>; };
+        ht_dq_pair: ht_dq_pair { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
+            flavor = "balanced"; tapping-term-ms = <280>; bindings = <&kp>, <&dq_pair>; };
+        ht_brc_pair: ht_brc_pair { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
+            flavor = "balanced"; tapping-term-ms = <280>; bindings = <&kp>, <&brc_pair>; };
+        ht_dq_pair_jis: ht_dq_pair_jis { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
+            flavor = "balanced"; tapping-term-ms = <280>; bindings = <&kp>, <&dq_pair_jis>; };
+        ht_brc_pair_jis: ht_brc_pair_jis { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
+            flavor = "balanced"; tapping-term-ms = <280>; bindings = <&kp>, <&brc_pair_jis>; };
     };
 
     conditional_layers {
@@ -419,6 +488,12 @@
         cond_sym_jis {
             if-layers = <1 4>;
             then-layer = <5>;
+        };
+
+        // LED mode indicator: in Windows mode, MODE_MAC brings up MODE_WIN above it.
+        cond_mode_win {
+            if-layers = <1 16>;
+            then-layer = <17>;
         };
     };
 
@@ -533,7 +608,7 @@
         BLUETOOTH {
             bindings = <
 &none   &none         &none         &none         &none                                 &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
-&none   &none         &none         &none            &kp LC(LA(DEL))  &none            &none        &out OUT_TOG  &tog 1        &ind_bat      &ind_con      &none
+&none   &none         &none         &none            &kp LC(LA(DEL))  &none            &none        &out OUT_TOG  &tog_win      &ind_bat      &ind_con      &ind_mode
 &none   &none         &none         &none         &none   &bootloader      &bootloader  &none         &none         &none         &none         &bt BT_CLR
 &none   &none         &none         &none         &none   &trans           &none        &none                                                   &bt BT_CLR_ALL
             >;
@@ -576,6 +651,27 @@
         };
 
         GESTURE_F {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                          &trans
+            >;
+        };
+
+        // 16, 17: LED mode indicator only (all &trans). Held for 1 s by &ind_mode /
+        // &tog_win; the LED shows the highest layer's color (MODE_MAC green,
+        // MODE_WIN purple). Keep these two as the last layers.
+        MODE_MAC {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                          &trans
+            >;
+        };
+
+        MODE_WIN {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
