@@ -21,7 +21,8 @@
         compatible = "zmk,input-listener";
         device = <&trackball>;
         // 8 = MOUSE layer. Update this when layers are added or reordered in roBa.keymap.
-        input-processors = <&zip_temp_layer 8 1500>;
+        // 800 = ms the layer stays after the ball stops (clicks do not extend it).
+        input-processors = <&zip_temp_layer 8 800>;
     };
 };
 

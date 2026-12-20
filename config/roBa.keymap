@@ -230,6 +230,34 @@
                 <&mo 8>;
         };
 
+        // Double / triple left click, then leave the MOUSE layer (like mkp_to0).
+        // The last click stays down while the key is held (word / line select drag).
+        click2_to0: click2_to0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <20>;
+            tap-ms = <20>;
+            bindings =
+                <&macro_tap &mkp MB1>,
+                <&macro_press &mkp MB1>,
+                <&macro_pause_for_release>,
+                <&macro_release &mkp MB1>,
+                <&macro_tap &mo 8>;
+        };
+
+        click3_to0: click3_to0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <20>;
+            tap-ms = <20>;
+            bindings =
+                <&macro_tap &mkp MB1 &mkp MB1>,
+                <&macro_press &mkp MB1>,
+                <&macro_pause_for_release>,
+                <&macro_release &mkp MB1>,
+                <&macro_tap &mo 8>;
+        };
+
         to_layer: to_layer {
             compatible = "zmk,behavior-macro-one-param";
             #binding-cells = <1>;
@@ -319,6 +347,15 @@
     };
 
     behaviors {
+        // J on MOUSE / SCROLL: 1 tap = click, 2 taps = double click, 3 taps = triple
+        // click; each then leaves the MOUSE layer. Hold = drag.
+        td_lclick: td_lclick {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&mkp_to0 MB1>, <&click2_to0>, <&click3_to0>;
+        };
+
         enc_scroll: enc_scroll {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
@@ -594,7 +631,7 @@
         MOUSE {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans           &mkp MB5      &mkp MB1      &mkp MB2
-&kp LEFT_CONTROL  &kp LEFT_SHIFT  &kp LCMD  &kp LEFT_ALT  &mkp MB5  &trans      &trans  &trans  &mkp_to0 MB1    &mkp MB4          &mkp_to0 MB2  &trans
+&kp LEFT_CONTROL  &kp LEFT_SHIFT  &kp LCMD  &kp LEFT_ALT  &mkp MB5  &trans      &trans  &trans  &td_lclick      &mkp MB4          &mkp_to0 MB2  &trans
 &mo 12  &mo 13  &mo 14         &mo 15            &mkp MB4  &trans      &trans  &trans  &mkp MB1        &mkp MB1        &mo 11        &trans
 &trans  &trans  &trans  &mo 11  &trans  &trans      &trans  &trans                                              &trans
             >;
@@ -603,7 +640,7 @@
         SCROLL {
             bindings = <
 &trans     &trans  &trans  &trans  &trans                      &trans  &trans          &mkp MB5  &mkp MB1       &mkp MB2
-&kp LCTRL  &kp LSHFT       &kp LGUI      &kp LALT      &mkp MB5  &trans      &trans  &trans  &mkp_to0 MB1    &mkp MB4  &mkp_to0 MB2   &trans
+&kp LCTRL  &kp LSHFT       &kp LGUI      &kp LALT      &mkp MB5  &trans      &trans  &trans  &td_lclick      &mkp MB4  &mkp_to0 MB2   &trans
 &mo 12     &mo 13  &mo 14    &mo 15    &mkp MB4  &trans      &trans  &trans  &mkp MB1        &mkp MB1  &trans         &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                         &trans
             >;
