@@ -413,14 +413,6 @@
             hold-trigger-on-release;
         };
 
-        mt_280ms: mt_280ms {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "hold-preferred";
-            tapping-term-ms = <280>;
-            bindings = <&kp>, <&kp>;
-        };
-
         // Thumb Space (NUM) / Enter (SYM). Any other key pressed while held means
         // the layer, even if the thumb is released first. Pressed within 150 ms of
         // the previous key (fast typing), it is always Space / Enter.
@@ -484,17 +476,27 @@
             hold-trigger-on-release;
         };
 
-        // mt_280ms with a JIS number key as the tap. Use as &mt_jis_nX MOD 0.
-        mt_jis_n2: mt_jis_n2 { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
-            flavor = "hold-preferred"; tapping-term-ms = <280>; bindings = <&kp>, <&jis_n2>; };
-        mt_jis_n7: mt_jis_n7 { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
-            flavor = "hold-preferred"; tapping-term-ms = <280>; bindings = <&kp>, <&jis_n7>; };
-        mt_jis_n8: mt_jis_n8 { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
-            flavor = "hold-preferred"; tapping-term-ms = <280>; bindings = <&kp>, <&jis_n8>; };
-        mt_jis_n9: mt_jis_n9 { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
-            flavor = "hold-preferred"; tapping-term-ms = <280>; bindings = <&kp>, <&jis_n9>; };
-        mt_jis_n0: mt_jis_n0 { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
-            flavor = "hold-preferred"; tapping-term-ms = <280>; bindings = <&kp>, <&jis_n0>; };
+        // NUM layer mods, on the row below the numbers (the numbers themselves stay
+        // plain keys so they type at once). Balanced: a roll like "+" then "2" stays
+        // "+2"; pressed within 150 ms of the previous key it is always the tap.
+        mt_num: mt_num {
+            compatible = "zmk,behavior-hold-tap";
+            bindings = <&kp>, <&kp>;
+
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+        };
+
+        // mt_num with a JIS key as the tap (NUM_JIS). Use as &mt_num_jis_X MOD 0.
+        mt_num_jis_minus: mt_num_jis_minus { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
+            flavor = "balanced"; tapping-term-ms = <280>; quick-tap-ms = <175>; require-prior-idle-ms = <150>;
+            bindings = <&kp>, <&jis_minus>; };
+        mt_num_jis_equal: mt_num_jis_equal { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
+            flavor = "balanced"; tapping-term-ms = <280>; quick-tap-ms = <175>; require-prior-idle-ms = <150>;
+            bindings = <&kp>, <&jis_equal>; };
 
         // Combos on two neighbouring home row mods: tap = the combo's own output,
         // hold = both keys' mods (hold param, e.g. RA(RGUI)). Same term as hml/hmr.
@@ -566,8 +568,8 @@
         NUM {
             bindings = <
 &kp F1           &kp F2           &kp F3           &kp F4           &kp F5                                &kp F6           &kp F7           &kp F8           &kp F9           &kp F10
-&mt_280ms LEFT_CONTROL NUMBER_1  &mt_280ms LEFT_SHIFT NUMBER_2  &mt_280ms LEFT_GUI NUMBER_3  &mt_280ms RIGHT_ALT N4  &kp N5           &trans      &trans   &kp N6  &mt_280ms RIGHT_ALT N7  &mt_280ms RIGHT_GUI N8  &mt_280ms RIGHT_SHIFT N9  &mt_280ms RCTRL N0
-&kp F11          &kp SPACE        &kp FSLH         &kp MINUS        &trans           &trans      &trans   &trans           &kp PLUS         &kp STAR         &kp EQUAL        &kp F12
+&kp N1           &kp N2           &kp N3           &kp N4           &kp N5           &trans      &trans   &kp N6           &kp N7           &kp N8           &kp N9           &kp N0
+&mt_num LEFT_CONTROL F11  &mt_num LEFT_SHIFT SPACE  &mt_num LEFT_GUI FSLH  &mt_num RIGHT_ALT MINUS  &trans  &trans      &trans   &trans  &mt_num RIGHT_ALT PLUS  &mt_num RIGHT_GUI STAR  &mt_num RIGHT_SHIFT EQUAL  &mt_num RCTRL F12
 &trans           &trans           &trans           &trans           &trans           &trans      &kp DEL        &trans                                                              &trans
             >;
 
@@ -579,8 +581,8 @@
         NUM_JIS {
             bindings = <
 &trans  &trans                     &trans  &trans  &trans                      &trans  &trans                      &trans                      &trans                        &trans
-&trans  &mt_jis_n2 LEFT_SHIFT 0    &trans  &trans  &trans  &trans      &trans  &trans  &mt_jis_n7 RIGHT_ALT 0  &mt_jis_n8 RIGHT_GUI 0  &mt_jis_n9 RIGHT_SHIFT 0  &mt_jis_n0 RCTRL 0
-&trans  &trans                     &trans  &jis_minus  &trans  &trans  &trans  &trans  &kp LS(SEMI)            &kp LS(SQT)             &jis_equal                &trans
+&trans  &jis_n2                    &trans  &trans  &trans  &trans      &trans  &trans  &jis_n7                 &jis_n8                 &jis_n9                   &jis_n0
+&trans  &trans                     &trans  &mt_num_jis_minus RIGHT_ALT 0  &trans  &trans  &trans  &trans  &mt_num RIGHT_ALT LS(SEMI)  &mt_num RIGHT_GUI LS(SQT)  &mt_num_jis_equal RIGHT_SHIFT 0  &trans
 &trans  &trans                     &trans  &trans  &trans  &trans      &trans  &trans                                                                                &trans
             >;
         };
