@@ -566,7 +566,7 @@
         NUM {
             bindings = <
 &kp F1           &kp F2           &kp F3           &kp F4           &kp F5                                &kp F6           &kp F7           &kp F8           &kp F9           &kp F10
-&mt_280ms LEFT_CONTROL NUMBER_1  &mt_280ms LEFT_SHIFT NUMBER_2  &mt_280ms LEFT_GUI NUMBER_3  &mt_280ms RIGHT_ALT N4  &kp KP_NUMBER_5  &trans      &trans   &kp KP_NUMBER_6  &mt_280ms RIGHT_ALT N7  &mt_280ms RIGHT_GUI N8  &mt_280ms RIGHT_SHIFT N9  &mt_280ms RCTRL N0
+&mt_280ms LEFT_CONTROL NUMBER_1  &mt_280ms LEFT_SHIFT NUMBER_2  &mt_280ms LEFT_GUI NUMBER_3  &mt_280ms RIGHT_ALT N4  &kp N5           &trans      &trans   &kp N6  &mt_280ms RIGHT_ALT N7  &mt_280ms RIGHT_GUI N8  &mt_280ms RIGHT_SHIFT N9  &mt_280ms RCTRL N0
 &kp F11          &kp SPACE        &kp FSLH         &kp MINUS        &trans           &trans      &trans   &trans           &kp PLUS         &kp STAR         &kp EQUAL        &kp F12
 &trans           &trans           &trans           &trans           &trans           &trans      &kp DEL        &trans                                                              &trans
             >;
