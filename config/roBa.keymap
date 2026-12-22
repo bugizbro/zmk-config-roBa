@@ -183,13 +183,6 @@
             require-prior-idle-ms = <150>;
         };
 
-        COM_L_ESC {
-            bindings = <&kp ESC>;
-            key-positions = <13 38>;
-            layers = <0 1>;
-            require-prior-idle-ms = <150>;
-        };
-
         // Q+W: blink the right LED once per layer index of the highest active
         // layer. Windows mode (layer 1) = one cyan blink, macOS (layer 0) = none.
         show_os_mode {
