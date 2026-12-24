@@ -528,7 +528,7 @@
 &kp Q             &kp W         &kp E         &kp R                           &kp T                                                     &kp Y        &kp U  &kp I       &kp O    &kp P
 &hml LCTRL A      &hml LEFT_SHIFT S  &hml RCMD D  &hml LEFT_ALT F             &kp G        &trans                        &kp SQT        &kp H        &hmr RALT J  &hmr RCMD K  &hmr RIGHT_SHIFT L  &hmr RCTRL MINUS
 &kp Z                  &kp X         &kp C         &kp V                           &kp B        &kp COLON                     &kp SEMICOLON  &kp N        &kp M    &kp COMMA   &kp DOT  &kp SLASH
-&kp LC(LG(LEFT_SHIFT))  &kp LEFT_WIN  &lt_to_layer_0_180ms 9 ESCAPE  &lt_to_layer_0 7 LANG2          &lt_180ms 2 SPACE       &lt_to_layer_0 10 LANG1       &kp BACKSPACE            &lt_180ms 4 ENTER                        &lt_to_layer_0_180ms 9 ESCAPE
+&kp LC(LG(LEFT_SHIFT))  &kp LEFT_WIN  &lt_to_layer_0_180ms 9 ESCAPE  &kp BACKSPACE                   &lt_180ms 2 SPACE       &lt_to_layer_0 7 LANG2        &lt_to_layer_0 10 LANG1  &lt_180ms 4 ENTER                        &lt_to_layer_0_180ms 9 ESCAPE
             >;
 
             sensor-bindings = <&enc_scroll>;
@@ -548,8 +548,8 @@
         NUM {
             bindings = <
 &kp F1           &kp F2           &kp F3           &kp F4           &kp F5                                &kp F6           &kp F7           &kp F8           &kp F9           &kp F10
-&kp N1           &kp N2           &kp N3           &kp N4           &kp N5           &trans      &trans   &kp N6           &kp N7           &kp N8           &kp N9           &kp N0
-&mt_num LEFT_CONTROL F11  &mt_num LEFT_SHIFT SPACE  &mt_num LEFT_GUI FSLH  &mt_num RIGHT_ALT MINUS  &trans  &trans      &trans   &trans  &mt_num RIGHT_ALT PLUS  &mt_num RIGHT_GUI STAR  &mt_num RIGHT_SHIFT EQUAL  &mt_num RCTRL F12
+&kp N1           &kp N2           &kp N3           &kp N4           &kp N5           &none       &trans   &kp N6           &kp N7           &kp N8           &kp N9           &kp N0
+&mt_num LEFT_CONTROL F11  &mt_num LEFT_SHIFT SPACE  &mt_num LEFT_GUI FSLH  &mt_num RIGHT_ALT MINUS  &none   &trans      &trans   &trans  &mt_num RIGHT_ALT PLUS  &mt_num RIGHT_GUI STAR  &mt_num RIGHT_SHIFT EQUAL  &mt_num RCTRL F12
 &trans           &trans           &trans           &trans           &trans           &trans      &kp DEL        &trans                                                              &trans
             >;
 
