@@ -170,7 +170,7 @@
 
         COM_R_ESC {
             bindings = <&kp ESC>;
-            key-positions = <0 10>;
+            key-positions = <13 18>;
             layers = <0 1>;
             require-prior-idle-ms = <150>;
         };
