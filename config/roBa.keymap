@@ -4,6 +4,7 @@
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
 #include <behaviors/rgbled_widget.dtsi>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
 
 &mt {
     flavor = "balanced";
@@ -12,10 +13,10 @@
 
 &trackball {
     scroll-layers = <9>;
-    snipe-layers = <11>;
+    snipe-layers = <10>;
 
     gesture_a {
-        layers = <12>;
+        layers = <11>;
         bindings =
             <&kp LC(RIGHT)>,
             <&kp LC(LEFT)>,
@@ -28,7 +29,7 @@
     };
 
     gesture_s {
-        layers = <13>;
+        layers = <12>;
         bindings = <&kp C_VOL_UP>, <&kp C_VOL_DN>, <&kp C_BRI_UP>, <&kp C_BRI_DN>;
 
         tick = <60>;
@@ -37,7 +38,7 @@
     };
 
     gesture_d {
-        layers = <14>;
+        layers = <13>;
         bindings = <&kp LC(TAB)>, <&kp LC(LS(TAB))>, <&kp LG(V)>, <&kp LG(C)>;
 
         tick = <200>;
@@ -46,12 +47,50 @@
     };
 
     gesture_f {
-        layers = <15>;
+        layers = <14>;
         bindings = <&kp LG(RBKT)>, <&kp LG(LBKT)>, <&kp LG(UP)>, <&kp LG(DOWN)>;
 
         tick = <200>;
         wait-ms = <5>;
         tap-ms = <20>;
+    };
+};
+
+// CURSOR layer speed: while the right thumb holds CURSOR_FAST (16) or CURSOR_SLOW (17),
+// the cursor (&mmv) and scroll (&msc) keys go faster or slower. It also applies to a key
+// already held down. cursor_scaler is defined here (not &zip_xy_scaler) because the left
+// half's build does not include <input/processors.dtsi>.
+/ {
+    cursor_scaler: cursor_scaler {
+        compatible = "zmk,input-processor-scaler";
+        #input-processor-cells = <2>;
+        type = <INPUT_EV_REL>;
+        codes = <INPUT_REL_X INPUT_REL_Y INPUT_REL_WHEEL INPUT_REL_HWHEEL>;
+        track-remainders;
+    };
+};
+
+&mmv_input_listener {
+    cursor_fast {
+        layers = <16>;
+        input-processors = <&cursor_scaler 3 1>;
+    };
+
+    cursor_slow {
+        layers = <17>;
+        input-processors = <&cursor_scaler 1 4>;
+    };
+};
+
+&msc_input_listener {
+    scroll_fast {
+        layers = <16>;
+        input-processors = <&cursor_scaler 3 1>;
+    };
+
+    scroll_slow {
+        layers = <17>;
+        input-processors = <&cursor_scaler 1 3>;
     };
 };
 
@@ -68,7 +107,7 @@
             require-prior-idle-ms = <150>;
         };
 
-        // J+K: tap "" / hold RALT+RCMD (J and K's home row mods together)
+        // K+L: tap "" / hold RALT+RCMD
         brace_pair {
             bindings = <&ht_dq_pair RA(RGUI) 0>;
             key-positions = <19 20>;
@@ -90,7 +129,7 @@
             require-prior-idle-ms = <72>;
         };
 
-        // K+L: tap {} / hold RCMD+RSHIFT
+        // L+-: tap {} / hold RCMD+RSHIFT
         dquote_pair {
             bindings = <&ht_brc_pair RS(RGUI) 0>;
             key-positions = <20 21>;
@@ -108,7 +147,7 @@
         // JIS: ' = Shift+7
         paren_pair_win {
             bindings = <&pair LS(N7) LS(N7)>;
-            key-positions = <6 7>;
+            key-positions = <7 8>;
             layers = <1>;
             require-prior-idle-ms = <150>;
         };
@@ -116,7 +155,7 @@
         // JIS: " = Shift+2. Hold: RALT+RCMD as on macOS.
         brace_pair_win {
             bindings = <&ht_dq_pair_jis RA(RGUI) 0>;
-            key-positions = <18 19>;
+            key-positions = <19 20>;
             layers = <1>;
             require-prior-idle-ms = <150>;
         };
@@ -124,7 +163,7 @@
         // JIS: ` = Shift+@ (US [ position)
         bracket_pair_win {
             bindings = <&pair LS(LBKT) LS(LBKT)>;
-            key-positions = <30 31>;
+            key-positions = <31 32>;
             layers = <1>;
             require-prior-idle-ms = <150>;
         };
@@ -132,7 +171,7 @@
         // JIS: ( ) = Shift+8 / Shift+9
         squote_pair_win {
             bindings = <&pair LS(N8) LS(N9)>;
-            key-positions = <7 8>;
+            key-positions = <8 9>;
             layers = <1>;
             require-prior-idle-ms = <72>;
         };
@@ -140,7 +179,7 @@
         // JIS: { } = Shift+[ (US ] position) / Shift+] (Non-US # position)
         dquote_pair_win {
             bindings = <&ht_brc_pair_jis RS(RGUI) 0>;
-            key-positions = <19 20>;
+            key-positions = <20 21>;
             layers = <1>;
             require-prior-idle-ms = <150>;
         };
@@ -148,12 +187,12 @@
         // JIS: [ ] = US ] position / Non-US # position
         grave_pair_win {
             bindings = <&pair RBKT NUHS>;
-            key-positions = <31 32>;
+            key-positions = <32 33>;
             layers = <1>;
             require-prior-idle-ms = <150>;
         };
 
-        // D+F: tap Tab / hold RCMD+LALT (D and F's home row mods together)
+        // S+D: tap Tab / hold RCMD+LALT
         tab {
             bindings = <&ht_kp LA(RGUI) TAB>;
             key-positions = <11 12>;
@@ -175,7 +214,7 @@
             require-prior-idle-ms = <150>;
         };
 
-        // S+D: tap Shift+Tab / hold LSHIFT+RCMD
+        // A+S: tap Shift+Tab / hold LSHIFT+RCMD
         shift_tab {
             bindings = <&ht_kp LS(RGUI) LS(TAB)>;
             key-positions = <10 11>;
@@ -183,17 +222,18 @@
             require-prior-idle-ms = <150>;
         };
 
+        // D+F: 英数 / J+K: かな. Windows too: the thumb keys send the same LANG2 / LANG1.
         com_eisu {
             bindings = <&kp LANG2>;
             key-positions = <12 13>;
-            layers = <0>;
+            layers = <0 1>;
             require-prior-idle-ms = <150>;
         };
 
         com_kana {
             bindings = <&kp LANG1>;
             key-positions = <18 19>;
-            layers = <0>;
+            layers = <0 1>;
             require-prior-idle-ms = <150>;
         };
     };
@@ -306,16 +346,16 @@
             bindings = <&macro_tap &kp LS(RBKT) &kp LS(NUHS) &kp LEFT>;
         };
 
-        // Light the LED in the current OS mode color for 1 s: holds MODE_MAC (16),
-        // which shows green, or MODE_WIN (17, cond_mode_win) in Windows mode, purple.
+        // Light the LED in the current OS mode color for 1 s: holds MODE_MAC (19),
+        // which shows green, or MODE_WIN (20, cond_mode_win) in Windows mode, purple.
         // Colors are set in roBa_R.conf (CONFIG_RGBLED_WIDGET_LAYER_*_COLOR).
         ind_mode: ind_mode {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings =
-                <&macro_press &mo 16>,
+                <&macro_press &mo 19>,
                 <&macro_wait_time 1000>,
-                <&macro_release &mo 16>;
+                <&macro_release &mo 19>;
         };
 
         // Toggle WINDOWS (layer 1), then show the new mode color.
@@ -324,9 +364,9 @@
             #binding-cells = <0>;
             bindings =
                 <&macro_tap &tog 1>,
-                <&macro_press &mo 16>,
+                <&macro_press &mo 19>,
                 <&macro_wait_time 1000>,
-                <&macro_release &mo 16>;
+                <&macro_release &mo 19>;
         };
     };
 
@@ -520,11 +560,20 @@
 
         // LED mode indicator: in Windows mode, MODE_MAC brings up MODE_WIN above it.
         cond_mode_win {
-            if-layers = <1 16>;
-            then-layer = <17>;
+            if-layers = <1 19>;
+            then-layer = <20>;
         };
     };
 
+    // Layers, grouped by role (the number is the index used by &mo / &tog / layers):
+    //   0-1   base:     default (macOS), WINDOWS (JIS)
+    //   2-7   typing:   NUM, NUM_JIS, SYM, SYM_JIS, SYS, ARROW
+    //   8-14  trackball: MOUSE, SCROLL, SNIPE, GESTURE_A/S/D/F
+    //   15-17 mouse by keys: CURSOR, CURSOR_FAST, CURSOR_SLOW
+    //   18    system:   BLUETOOTH
+    //   19-20 LED only: MODE_MAC, MODE_WIN (keep last)
+    // Moving a layer renumbers the ones after it: update every number listed in the
+    // zmk skill, and &zip_temp_layer in roBa_R.overlay and the LED colors in roBa_R.conf.
     keymap {
         compatible = "zmk,keymap";
 
@@ -533,7 +582,7 @@
 &kp Q             &kp W         &kp E         &kp R                           &kp T                                                     &kp Y        &kp U  &kp I       &kp O    &kp P
 &hml LCTRL A      &hml LEFT_SHIFT S  &hml RCMD D  &hml LEFT_ALT F             &kp G        &trans                        &kp SQT        &kp H        &hmr RALT J  &hmr RCMD K  &hmr RIGHT_SHIFT L  &hmr RCTRL MINUS
 &kp Z                  &kp X         &kp C         &kp V                           &kp B        &key_repeat                   &kp SEMICOLON  &kp N        &kp M    &kp COMMA   &kp DOT  &kp SLASH
-&kp LC(LG(LEFT_SHIFT))  &lt 4 LEFT_GUI  &lt_to_layer_0_180ms 9 ESCAPE  &kp BACKSPACE                   &lt_180ms 2 SPACE       &lt_to_layer_0 7 LANG2        &lt_to_layer_0 10 LANG1  &lt_180ms 4 ENTER                        &lt_to_layer_0_180ms 9 ESCAPE
+&tog 15                 &lt 4 LEFT_GUI  &lt_to_layer_0_180ms 9 ESCAPE  &kp BACKSPACE                   &lt_180ms 2 SPACE       &lt_to_layer_0 7 LANG2        &lt_to_layer_0 18 LANG1  &lt_180ms 4 ENTER                        &lt_to_layer_0_180ms 9 ESCAPE
             >;
 
             sensor-bindings = <&enc_scroll>;
@@ -541,11 +590,12 @@
 
         // Windows PC set to JIS: the symbol keys of the default layer, JIS versions
         // (with Shift too: - _  ' "  ; :). Letters, , . / are the same on JIS.
+        // When a symbol key of the default layer moves, move its JIS key here too.
         WINDOWS {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &jis_sqt    &trans  &trans  &trans  &trans  &hmr_jis_minus RCTRL 0
-&trans  &trans  &trans  &trans  &trans  &jis_colon  &jis_semi   &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &jis_semi   &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                          &trans
             >;
         };
@@ -619,8 +669,8 @@
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans           &mkp MB5      &mkp MB1      &mkp MB2
 &kp LEFT_CONTROL  &kp LEFT_SHIFT  &kp LCMD  &kp LEFT_ALT  &mkp MB5  &trans      &trans  &trans  &td_lclick      &mkp MB4          &mkp_to0 MB2  &trans
-&mo 12  &mo 13  &mo 14         &mo 15            &mkp MB4  &trans      &trans  &trans  &mkp MB1        &mkp MB1        &mo 11        &trans
-&trans  &trans  &trans  &trans  &mo 11  &trans      &trans  &trans                                              &trans
+&mo 11  &mo 12  &mo 13         &mo 14            &mkp MB4  &trans      &trans  &trans  &mkp MB1        &mkp MB1        &mo 10        &trans
+&trans  &trans  &trans  &trans  &mo 10  &trans      &trans  &trans                                              &trans
             >;
         };
 
@@ -628,17 +678,8 @@
             bindings = <
 &trans     &trans  &trans  &trans  &trans                      &trans  &trans          &mkp MB5  &mkp MB1       &mkp MB2
 &kp LCTRL  &kp LSHFT       &kp LGUI      &kp LALT      &mkp MB5  &trans      &trans  &trans  &td_lclick      &mkp MB4  &mkp_to0 MB2   &trans
-&mo 12     &mo 13  &mo 14    &mo 15    &mkp MB4  &trans      &trans  &trans  &mkp MB1        &mkp MB1  &trans         &trans
+&mo 11     &mo 12  &mo 13    &mo 14    &mkp MB4  &trans      &trans  &trans  &mkp MB1        &mkp MB1  &trans         &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                         &trans
-            >;
-        };
-
-        BLUETOOTH {
-            bindings = <
-&none   &none         &none         &none         &none                                 &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
-&none   &none         &none         &none            &kp LC(LA(DEL))  &none            &none        &out OUT_TOG  &tog_win      &ind_bat      &ind_con      &ind_mode
-&none   &none         &none         &none         &none   &bootloader      &bootloader  &none         &none         &none         &none         &bt BT_CLR
-&none   &none         &none         &none         &none   &trans           &none        &none                                                   &bt BT_CLR_ALL
             >;
         };
 
@@ -687,7 +728,53 @@
             >;
         };
 
-        // 16, 17: LED mode indicator only (all &trans). Held for 1 s by &ind_mode /
+        // 15: mouse by keys, toggled by &tog 15 (left pinky, bottom row). Right hand:
+        // Y U I O scroll, H J K L move the cursor, N M , . Home PgDn PgUp End.
+        // Left hand: W E R T previous tab / back / forward / next tab, S D F middle /
+        // right / left click, Z X C V mods. Hold the right thumbs for speed:
+        // left (40) = CURSOR_FAST, right (41) = CURSOR_SLOW (see &mmv_input_listener).
+        // Unused keys are &none, so letters are not typed by mistake. The LED is cyan
+        // while it is on (roBa_R.conf).
+        CURSOR {
+            bindings = <
+&none      &kp LC(LS(TAB))  &mkp MB4      &mkp MB5      &kp LC(TAB)                      &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP  &msc SCRL_RIGHT  &none
+&none      &mkp MB3         &mkp MB2      &mkp MB1      &none        &none      &none    &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT  &none
+&kp LCTRL  &kp LSHFT        &kp LGUI      &kp LALT      &none        &none      &none    &kp HOME        &kp PG_DN       &kp PG_UP     &kp END          &none
+&trans     &trans           &trans        &trans        &trans       &trans     &mo 16   &mo 17                                                         &trans
+            >;
+        };
+
+        // 16, 17: speed for CURSOR, held from it (all &trans; the speed is set in
+        // &mmv_input_listener / &msc_input_listener at the top of this file).
+        CURSOR_FAST {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                          &trans
+            >;
+        };
+
+        CURSOR_SLOW {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                          &trans
+            >;
+        };
+
+        // 18: system (held on the right thumb, position 40).
+        BLUETOOTH {
+            bindings = <
+&none   &none         &none         &none         &none                                 &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
+&none   &none         &none         &none            &kp LC(LA(DEL))  &none            &none        &out OUT_TOG  &tog_win      &ind_bat      &ind_con      &ind_mode
+&none   &none         &none         &none         &none   &bootloader      &bootloader  &none         &none         &none         &none         &bt BT_CLR
+&none   &none         &none         &none         &none   &trans           &none        &none                                                   &bt BT_CLR_ALL
+            >;
+        };
+
+        // 19, 20: LED mode indicator only (all &trans). Held for 1 s by &ind_mode /
         // &tog_win; the LED shows the highest layer's color (MODE_MAC green,
         // MODE_WIN purple). Keep these two as the last layers.
         MODE_MAC {
