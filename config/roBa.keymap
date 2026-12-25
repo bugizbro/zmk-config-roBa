@@ -346,24 +346,25 @@
             bindings = <&macro_tap &kp LS(RBKT) &kp LS(NUHS) &kp LEFT>;
         };
 
-        // Light the LED in the current OS mode color for 1 s: holds MODE_MAC (19),
-        // which shows green, or MODE_WIN (20, cond_mode_win) in Windows mode, purple.
-        // Colors are set in roBa_R.conf (CONFIG_RGBLED_WIDGET_LAYER_*_COLOR).
-        ind_mode: ind_mode {
+        // Set the OS mode, then light the LED in its color for 1 s: holds MODE_MAC
+        // (19), which shows green, or MODE_WIN (20, cond_mode_win) in Windows mode,
+        // purple. Colors are set in roBa_R.conf (CONFIG_RGBLED_WIDGET_LAYER_*_COLOR).
+        // mode_mac: WINDOWS (layer 1) off. mode_win: WINDOWS on.
+        mode_mac: mode_mac {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings =
+                <&macro_tap &tog_off 1>,
                 <&macro_press &mo 19>,
                 <&macro_wait_time 1000>,
                 <&macro_release &mo 19>;
         };
 
-        // Toggle WINDOWS (layer 1), then show the new mode color.
-        tog_win: tog_win {
+        mode_win: mode_win {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings =
-                <&macro_tap &tog 1>,
+                <&macro_tap &tog_on 1>,
                 <&macro_press &mo 19>,
                 <&macro_wait_time 1000>,
                 <&macro_release &mo 19>;
@@ -371,6 +372,19 @@
     };
 
     behaviors {
+        // &tog that only turns a layer on / only turns it off (used by mode_win / mode_mac).
+        tog_on: tog_on {
+            compatible = "zmk,behavior-toggle-layer";
+            #binding-cells = <1>;
+            toggle-mode = "on";
+        };
+
+        tog_off: tog_off {
+            compatible = "zmk,behavior-toggle-layer";
+            #binding-cells = <1>;
+            toggle-mode = "off";
+        };
+
         // J on MOUSE / SCROLL: 1 tap = click, 2 taps = double click, 3 taps = triple
         // click; each then leaves the MOUSE layer. Hold = drag.
         td_lclick: td_lclick {
@@ -582,7 +596,7 @@
 &kp Q             &kp W         &kp E         &kp R                           &kp T                                                     &kp Y        &kp U  &kp I       &kp O    &kp P
 &hml LCTRL A      &hml LEFT_SHIFT S  &hml RCMD D  &hml LEFT_ALT F             &kp G        &trans                        &kp SQT        &kp H        &hmr RALT J  &hmr RCMD K  &hmr RIGHT_SHIFT L  &hmr RCTRL MINUS
 &kp Z                  &kp X         &kp C         &kp V                           &kp B        &key_repeat                   &kp SEMICOLON  &kp N        &kp M    &kp COMMA   &kp DOT  &kp SLASH
-&tog 15                 &lt 4 LEFT_GUI  &lt_to_layer_0_180ms 9 ESCAPE  &lt_to_layer_0 7 LANG2          &lt_180ms 2 SPACE       &lt_to_layer_0 18 LANG1       &kp BACKSPACE            &lt_180ms 4 ENTER                        &lt_to_layer_0_180ms 9 ESCAPE
+&tog 15                 &lt 4 LEFT_GUI  &lt_to_layer_0_180ms 9 TAB&lt_to_layer_0 7 LANG2          &lt_180ms 2 SPACE       &lt_to_layer_0 18 LANG1       &kp BACKSPACE            &lt_180ms 4 ENTER                        &lt_to_layer_0_180ms 9 ESCAPE
             >;
 
             sensor-bindings = <&enc_scroll>;
@@ -768,14 +782,14 @@
         BLUETOOTH {
             bindings = <
 &none   &none         &none         &none         &none                                 &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
-&none   &none         &none         &none            &kp LC(LA(DEL))  &none            &none        &out OUT_TOG  &tog_win      &ind_bat      &ind_con      &ind_mode
+&none   &none         &none         &none            &kp LC(LA(DEL))  &none            &none        &mode_mac     &mode_win     &ind_bat      &ind_con      &out OUT_TOG
 &none   &none         &none         &none         &none   &bootloader      &bootloader  &none         &none         &none         &none         &bt BT_CLR
 &none   &none         &none         &none         &none   &trans           &none        &none                                                   &bt BT_CLR_ALL
             >;
         };
 
-        // 19, 20: LED mode indicator only (all &trans). Held for 1 s by &ind_mode /
-        // &tog_win; the LED shows the highest layer's color (MODE_MAC green,
+        // 19, 20: LED mode indicator only (all &trans). Held for 1 s by &mode_mac /
+        // &mode_win; the LED shows the highest layer's color (MODE_MAC green,
         // MODE_WIN purple). Keep these two as the last layers.
         MODE_MAC {
             bindings = <
