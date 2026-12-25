@@ -10,7 +10,15 @@
     scroll-layers = <9>;
     snipe-layers = <10>;
 
-    gesture_a {
+    // Gestures: while one of layers 11-14 is the highest active layer, moving the ball
+    // sends that node's bindings instead of moving the cursor (macOS shortcuts).
+    // bindings = <right>, <left>, <up>, <down>; sent again every `tick` counts of movement.
+    // The layers are held with &mo 11-14 on MOUSE and SCROLL (positions 22-25: Z X C V).
+    // Each node and its layer (GESTURE_*) are named after what right / left do:
+    // rename both when the bindings change.
+
+    // right / left: next / previous desktop. up: Mission Control. down: app windows.
+    gesture_desktop {
         layers = <11>;
         bindings =
             <&kp LC(RIGHT)>,
@@ -23,7 +31,8 @@
         tap-ms = <20>;
     };
 
-    gesture_s {
+    // right / left: volume up / down. up / down: screen brightness up / down.
+    gesture_volume {
         layers = <12>;
         bindings = <&kp C_VOL_UP>, <&kp C_VOL_DN>, <&kp C_BRI_UP>, <&kp C_BRI_DN>;
 
@@ -32,7 +41,9 @@
         tap-ms = <20>;
     };
 
-    gesture_d {
+    // right / left: next / previous tab (Ctrl+Tab / Ctrl+Shift+Tab).
+    // up: paste (Cmd+V). down: copy (Cmd+C).
+    gesture_tab {
         layers = <13>;
         bindings = <&kp LC(TAB)>, <&kp LC(LS(TAB))>, <&kp LG(V)>, <&kp LG(C)>;
 
@@ -41,7 +52,9 @@
         tap-ms = <20>;
     };
 
-    gesture_f {
+    // right / left: forward / back (Cmd+] / Cmd+[). up / down: top / bottom of the page
+    // (Cmd+Up / Cmd+Down).
+    gesture_history {
         layers = <14>;
         bindings = <&kp LG(RBKT)>, <&kp LG(LBKT)>, <&kp LG(UP)>, <&kp LG(DOWN)>;
 
@@ -549,7 +562,7 @@
     // Layers, grouped by role (the number is the index used by &mo / &tog / layers):
     //   0-1   base:     default (macOS), WINDOWS (JIS)
     //   2-7   typing:   NUM, NUM_JIS, SYM, SYM_JIS, SYS, ARROW
-    //   8-14  trackball: MOUSE, SCROLL, SNIPE, GESTURE_A/S/D/F
+    //   8-14  trackball: MOUSE, SCROLL, SNIPE, GESTURE_DESKTOP/VOLUME/TAB/HISTORY
     //   15-17 mouse by keys: CURSOR, CURSOR_FAST, CURSOR_SLOW
     //   18    system:   BLUETOOTH
     //   19-20 LED only: MODE_MAC, MODE_WIN (keep last)
@@ -673,7 +686,11 @@
             >;
         };
 
-        GESTURE_A {
+        // 11-14: trackball gestures, held from MOUSE / SCROLL with Z X C V (all &trans;
+        // what the ball sends on each one is set in &trackball at the top of this file).
+        // 11: desktops / Mission Control. 12: volume / brightness. 13: tabs / copy and
+        // paste. 14: back and forward / top and bottom of the page.
+        GESTURE_DESKTOP {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
@@ -682,7 +699,7 @@
             >;
         };
 
-        GESTURE_S {
+        GESTURE_VOLUME {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
@@ -691,7 +708,7 @@
             >;
         };
 
-        GESTURE_D {
+        GESTURE_TAB {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
@@ -700,7 +717,7 @@
             >;
         };
 
-        GESTURE_F {
+        GESTURE_HISTORY {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
