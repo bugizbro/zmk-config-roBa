@@ -738,8 +738,8 @@
         CURSOR {
             bindings = <
 &none      &kp LC(LS(TAB))  &mkp MB4      &mkp MB5      &kp LC(TAB)                      &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP  &msc SCRL_RIGHT  &none
-&none      &mkp MB3         &mkp MB2      &mkp MB1      &none        &none      &none    &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT  &none
-&kp LCTRL  &kp LSHFT        &kp LGUI      &kp LALT      &none        &none      &none    &kp HOME        &kp PG_DN       &kp PG_UP     &kp END          &mkp MB2
+&none      &mkp MB3         &mkp MB2      &mkp MB1      &none        &none      &none    &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT  &mkp MB2
+&kp LCTRL  &kp LSHFT        &kp LGUI      &kp LALT      &none        &none      &none    &kp HOME        &kp PG_DN       &kp PG_UP     &kp END          &none
 &trans     &trans           &trans        &trans        &trans       &trans     &mo 16   &mkp MB1                                                       &trans
             >;
         };
