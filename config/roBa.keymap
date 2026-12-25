@@ -15,7 +15,15 @@
     scroll-layers = <9>;
     snipe-layers = <10>;
 
-    gesture_a {
+    // Gestures: while one of layers 11-14 is the highest active layer, moving the ball
+    // sends that node's bindings instead of moving the cursor (macOS shortcuts).
+    // bindings = <right>, <left>, <up>, <down>; sent again every `tick` counts of movement.
+    // The layers are held with &mo 11-14 on MOUSE and SCROLL (positions 22-25: Z X C V).
+    // Each node and its layer (GESTURE_*) are named after what right / left do:
+    // rename both when the bindings change.
+
+    // right / left: next / previous desktop. up: Mission Control. down: app windows.
+    gesture_desktop {
         layers = <11>;
         bindings =
             <&kp LC(RIGHT)>,
@@ -28,7 +36,8 @@
         tap-ms = <20>;
     };
 
-    gesture_s {
+    // right / left: volume up / down. up / down: screen brightness up / down.
+    gesture_volume {
         layers = <12>;
         bindings = <&kp C_VOL_UP>, <&kp C_VOL_DN>, <&kp C_BRI_UP>, <&kp C_BRI_DN>;
 
@@ -37,7 +46,9 @@
         tap-ms = <20>;
     };
 
-    gesture_d {
+    // right / left: next / previous tab (Ctrl+Tab / Ctrl+Shift+Tab).
+    // up: paste (Cmd+V). down: copy (Cmd+C).
+    gesture_tab {
         layers = <13>;
         bindings = <&kp LC(TAB)>, <&kp LC(LS(TAB))>, <&kp LG(V)>, <&kp LG(C)>;
 
@@ -46,7 +57,9 @@
         tap-ms = <20>;
     };
 
-    gesture_f {
+    // right / left: forward / back (Cmd+] / Cmd+[). up / down: top / bottom of the page
+    // (Cmd+Up / Cmd+Down).
+    gesture_history {
         layers = <14>;
         bindings = <&kp LG(RBKT)>, <&kp LG(LBKT)>, <&kp LG(UP)>, <&kp LG(DOWN)>;
 
@@ -100,7 +113,7 @@
 
         // Symbol pairs: layers <0> send US keycodes (macOS), the *_win copies
         // on layer <1> send the same characters for a Windows PC set to JIS.
-        paren_pair {
+        squote_pair {
             bindings = <&pair SQT SQT>;
             key-positions = <7 8>;
             layers = <0>;
@@ -108,21 +121,21 @@
         };
 
         // K+L: tap "" / hold RALT+RCMD
-        brace_pair {
+        dquote_pair {
             bindings = <&ht_dq_pair RA(RGUI) 0>;
             key-positions = <19 20>;
             layers = <0>;
             require-prior-idle-ms = <150>;
         };
 
-        bracket_pair {
+        grave_pair {
             bindings = <&pair GRAVE GRAVE>;
             key-positions = <31 32>;
             layers = <0>;
             require-prior-idle-ms = <150>;
         };
 
-        squote_pair {
+        paren_pair {
             bindings = <&pair LPAR RPAR>;
             key-positions = <8 9>;
             layers = <0>;
@@ -130,14 +143,14 @@
         };
 
         // L+-: tap {} / hold RCMD+RSHIFT
-        dquote_pair {
+        brace_pair {
             bindings = <&ht_brc_pair RS(RGUI) 0>;
             key-positions = <20 21>;
             layers = <0>;
             require-prior-idle-ms = <150>;
         };
 
-        grave_pair {
+        bracket_pair {
             bindings = <&pair LBKT RBKT>;
             key-positions = <32 33>;
             layers = <0>;
@@ -145,7 +158,7 @@
         };
 
         // JIS: ' = Shift+7
-        paren_pair_win {
+        squote_pair_win {
             bindings = <&pair LS(N7) LS(N7)>;
             key-positions = <7 8>;
             layers = <1>;
@@ -153,7 +166,7 @@
         };
 
         // JIS: " = Shift+2. Hold: RALT+RCMD as on macOS.
-        brace_pair_win {
+        dquote_pair_win {
             bindings = <&ht_dq_pair_jis RA(RGUI) 0>;
             key-positions = <19 20>;
             layers = <1>;
@@ -161,7 +174,7 @@
         };
 
         // JIS: ` = Shift+@ (US [ position)
-        bracket_pair_win {
+        grave_pair_win {
             bindings = <&pair LS(LBKT) LS(LBKT)>;
             key-positions = <31 32>;
             layers = <1>;
@@ -169,7 +182,7 @@
         };
 
         // JIS: ( ) = Shift+8 / Shift+9
-        squote_pair_win {
+        paren_pair_win {
             bindings = <&pair LS(N8) LS(N9)>;
             key-positions = <8 9>;
             layers = <1>;
@@ -177,7 +190,7 @@
         };
 
         // JIS: { } = Shift+[ (US ] position) / Shift+] (Non-US # position)
-        dquote_pair_win {
+        brace_pair_win {
             bindings = <&ht_brc_pair_jis RS(RGUI) 0>;
             key-positions = <20 21>;
             layers = <1>;
@@ -185,7 +198,7 @@
         };
 
         // JIS: [ ] = US ] position / Non-US # position
-        grave_pair_win {
+        bracket_pair_win {
             bindings = <&pair RBKT NUHS>;
             key-positions = <32 33>;
             layers = <1>;
@@ -582,7 +595,7 @@
     // Layers, grouped by role (the number is the index used by &mo / &tog / layers):
     //   0-1   base:     default (macOS), WINDOWS (JIS)
     //   2-7   typing:   NUM, NUM_JIS, SYM, SYM_JIS, SYS, ARROW
-    //   8-14  trackball: MOUSE, SCROLL, SNIPE, GESTURE_A/S/D/F
+    //   8-14  trackball: MOUSE, SCROLL, SNIPE, GESTURE_DESKTOP/VOLUME/TAB/HISTORY
     //   15-17 mouse by keys: CURSOR, CURSOR_FAST, CURSOR_SLOW
     //   18    system:   BLUETOOTH
     //   19-20 LED only: MODE_MAC, MODE_WIN (keep last)
@@ -706,7 +719,11 @@
             >;
         };
 
-        GESTURE_A {
+        // 11-14: trackball gestures, held from MOUSE / SCROLL with Z X C V (all &trans;
+        // what the ball sends on each one is set in &trackball at the top of this file).
+        // 11: desktops / Mission Control. 12: volume / brightness. 13: tabs / copy and
+        // paste. 14: back and forward / top and bottom of the page.
+        GESTURE_DESKTOP {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
@@ -715,7 +732,7 @@
             >;
         };
 
-        GESTURE_S {
+        GESTURE_VOLUME {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
@@ -724,7 +741,7 @@
             >;
         };
 
-        GESTURE_D {
+        GESTURE_TAB {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
@@ -733,7 +750,7 @@
             >;
         };
 
-        GESTURE_F {
+        GESTURE_HISTORY {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
