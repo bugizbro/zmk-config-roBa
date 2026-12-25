@@ -495,6 +495,21 @@
             hold-trigger-on-release;
         };
 
+        // hml / hmr with a JIS key as the tap (SYM_JIS home row). Same settings as
+        // hml / hmr. Use as &hml_jis_X MOD 0 / &hmr_jis_X MOD 0.
+        hml_jis_caret: hml_jis_caret { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
+            flavor = "balanced"; tapping-term-ms = <280>; quick-tap-ms = <175>; require-prior-idle-ms = <150>;
+            hold-trigger-key-positions = <5 6 7 8 9 16 17 18 19 20 21 28 29 30 31 32 33 40 41 42 37 38 39>;
+            hold-trigger-on-release; bindings = <&kp>, <&jis_caret>; };
+        hml_jis_semi: hml_jis_semi { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
+            flavor = "balanced"; tapping-term-ms = <280>; quick-tap-ms = <175>; require-prior-idle-ms = <150>;
+            hold-trigger-key-positions = <5 6 7 8 9 16 17 18 19 20 21 28 29 30 31 32 33 40 41 42 37 38 39>;
+            hold-trigger-on-release; bindings = <&kp>, <&jis_semi>; };
+        hmr_jis_colon: hmr_jis_colon { compatible = "zmk,behavior-hold-tap"; #binding-cells = <2>;
+            flavor = "balanced"; tapping-term-ms = <280>; quick-tap-ms = <175>; require-prior-idle-ms = <150>;
+            hold-trigger-key-positions = <0 1 2 3 4 10 11 12 13 14 15 22 23 24 25 26 27 34 35 36 37 38 39 40 41 42>;
+            hold-trigger-on-release; bindings = <&kp>, <&jis_colon>; };
+
         // NUM layer mods, on the row below the numbers (the numbers themselves stay
         // plain keys so they type at once). Balanced: a roll like "+" then "2" stays
         // "+2"; pressed within 150 ms of the previous key it is always the tap.
@@ -616,10 +631,12 @@
             >;
         };
 
+        // Home row (A S D F / J K L -) has the same mods as the default layer
+        // (&hml / &hmr; on SYM_JIS the &hml_jis_* / &hmr_jis_* versions).
         SYM {
             bindings = <
 &none           &kp AT_SIGN      &kp LEFT_PARENTHESIS  &kp EXCL        &none                                     &none           &kp QUESTION          &kp RIGHT_PARENTHESIS  &kp HASH       &none
-&kp CARET       &kp SEMICOLON    &kp LEFT_BRACKET      &kp UNDERSCORE        &kp AMPS       &trans            &none      &kp PIPE               &kp MINUS              &kp RIGHT_BRACKET      &kp COLON        &kp DOLLAR
+&hml LCTRL CARET  &hml LEFT_SHIFT SEMICOLON  &hml RCMD LEFT_BRACKET  &hml LEFT_ALT UNDERSCORE  &kp AMPS  &trans      &none  &kp PIPE  &hmr RALT MINUS  &hmr RCMD RIGHT_BRACKET  &hmr RIGHT_SHIFT COLON  &hmr RCTRL DOLLAR
 &kp LEFT_SHIFT  &kp PERCENT      &kp LEFT_BRACE  &kp ASTERISK    &kp TILDE      &none             &none         &kp BACKSLASH    &kp PLUS              &kp RIGHT_BRACE        &kp EQUAL        &kp RIGHT_SHIFT
 &trans          &trans           &trans     &trans          &trans       &trans            &trans     &trans                                                                &trans
             >;
@@ -631,7 +648,7 @@
         SYM_JIS {
             bindings = <
 &trans      &jis_at     &kp LS(N8)    &trans      &trans                              &trans      &trans      &kp LS(N9)    &trans        &trans
-&jis_caret  &jis_semi   &kp RBKT      &kp LS(INT1)  &kp LS(N6)   &trans      &trans  &kp LS(INT3)  &jis_minus  &kp NUHS    &jis_colon    &trans
+&hml_jis_caret LCTRL 0  &hml_jis_semi LEFT_SHIFT 0  &hml RCMD RBKT  &hml LEFT_ALT LS(INT1)  &kp LS(N6)   &trans      &trans  &kp LS(INT3)  &hmr_jis_minus RALT 0  &hmr RCMD NUHS  &hmr_jis_colon RIGHT_SHIFT 0  &trans
 &trans      &trans      &kp LS(RBKT)  &kp LS(SQT)   &kp LS(EQUAL)  &trans    &trans  &jis_bslh   &kp LS(SEMI)  &kp LS(NUHS)  &jis_equal  &trans
 &trans      &trans      &trans        &trans        &trans       &trans      &trans  &trans                                                &trans
             >;
