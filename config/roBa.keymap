@@ -64,10 +64,10 @@
     };
 };
 
-// CURSOR layer speed: while the right thumb holds CURSOR_FAST (16) or CURSOR_SLOW (17),
-// the cursor (&mmv) and scroll (&msc) keys go faster or slower. It also applies to a key
-// already held down. cursor_scaler is defined here (not &zip_xy_scaler) because the left
-// half's build does not include <input/processors.dtsi>.
+// CURSOR layer speed: while the right thumb holds CURSOR_FAST (16), the cursor (&mmv)
+// and scroll (&msc) keys go faster. It also applies to a key already held down.
+// cursor_scaler is defined here (not &zip_xy_scaler) because the left half's build
+// does not include <input/processors.dtsi>.
 / {
     cursor_scaler: cursor_scaler {
         compatible = "zmk,input-processor-scaler";
@@ -83,22 +83,12 @@
         layers = <16>;
         input-processors = <&cursor_scaler 3 1>;
     };
-
-    cursor_slow {
-        layers = <17>;
-        input-processors = <&cursor_scaler 1 4>;
-    };
 };
 
 &msc_input_listener {
     scroll_fast {
         layers = <16>;
         input-processors = <&cursor_scaler 3 1>;
-    };
-
-    scroll_slow {
-        layers = <17>;
-        input-processors = <&cursor_scaler 1 3>;
     };
 };
 
@@ -338,7 +328,7 @@
         };
 
         // Set the OS mode, then light the LED in its color for 1 s: holds MODE_MAC
-        // (19), which shows green, or MODE_WIN (20, cond_mode_win) in Windows mode,
+        // (18), which shows green, or MODE_WIN (19, cond_mode_win) in Windows mode,
         // purple. Colors are set in roBa_R.conf (CONFIG_RGBLED_WIDGET_LAYER_*_COLOR).
         // mode_mac: WINDOWS (layer 1) off. mode_win: WINDOWS on.
         // &macro_wait_time sets the wait AFTER each following binding, so it goes
@@ -349,9 +339,9 @@
             bindings =
                 <&macro_tap &tog_off 1>,
                 <&macro_wait_time 1000>,
-                <&macro_press &mo 19>,
+                <&macro_press &mo 18>,
                 <&macro_wait_time 0>,
-                <&macro_release &mo 19>;
+                <&macro_release &mo 18>;
         };
 
         mode_win: mode_win {
@@ -360,9 +350,9 @@
             bindings =
                 <&macro_tap &tog_on 1>,
                 <&macro_wait_time 1000>,
-                <&macro_press &mo 19>,
+                <&macro_press &mo 18>,
                 <&macro_wait_time 0>,
-                <&macro_release &mo 19>;
+                <&macro_release &mo 18>;
         };
     };
 
@@ -573,8 +563,8 @@
 
         // LED mode indicator: in Windows mode, MODE_MAC brings up MODE_WIN above it.
         cond_mode_win {
-            if-layers = <1 19>;
-            then-layer = <20>;
+            if-layers = <1 18>;
+            then-layer = <19>;
         };
     };
 
@@ -582,9 +572,9 @@
     //   0-1   base:     default (macOS), WINDOWS (JIS)
     //   2-7   typing:   NUM, NUM_JIS, SYM, SYM_JIS, SYS, ARROW
     //   8-14  trackball: MOUSE, SCROLL, SNIPE, GESTURE_DESKTOP/VOLUME/TAB/HISTORY
-    //   15-17 mouse by keys: CURSOR, CURSOR_FAST, CURSOR_SLOW
-    //   18    system:   BLUETOOTH
-    //   19-20 LED only: MODE_MAC, MODE_WIN (keep last)
+    //   15-16 mouse by keys: CURSOR, CURSOR_FAST
+    //   17    system:   BLUETOOTH
+    //   18-19 LED only: MODE_MAC, MODE_WIN (keep last)
     // Moving a layer renumbers the ones after it: update every number listed in the
     // zmk skill, and &zip_temp_layer in roBa_R.overlay and the LED colors in roBa_R.conf.
     keymap {
@@ -595,7 +585,7 @@
 &kp Q             &kp W         &kp E         &kp R                           &kp T                                                     &kp Y        &kp U  &kp I       &kp O    &kp P
 &hml LCTRL A      &hml LEFT_SHIFT S  &hml RCMD D  &hml LEFT_ALT F             &kp G        &trans                        &kp SQT        &kp H        &hmr RALT J  &hmr RCMD K  &hmr RIGHT_SHIFT L  &hmr RCTRL MINUS
 &kp Z                  &kp X         &kp C         &kp V                           &kp B        &key_repeat                   &kp SEMICOLON  &kp N        &kp M    &kp COMMA   &kp DOT  &kp SLASH
-&tog 15                 &lt 4 LEFT_GUI  &lt_to_layer_0_180ms 9 TAB&lt_to_layer_0 7 LANG2          &lt_180ms 2 SPACE       &lt_to_layer_0 18 LANG1       &kp BACKSPACE            &lt_180ms 4 ENTER                        &lt_to_layer_0_180ms 9 ESCAPE
+&tog 15                 &lt 4 LEFT_GUI  &lt_to_layer_0_180ms 9 TAB&lt_to_layer_0 7 LANG2          &lt_180ms 2 SPACE       &lt_to_layer_0 17 LANG1       &kp BACKSPACE            &lt_180ms 4 ENTER                        &lt_to_layer_0_180ms 9 ESCAPE
             >;
 
             sensor-bindings = <&enc_scroll>;
@@ -748,12 +738,12 @@
         };
 
         // 15: mouse by keys, toggled by &tog 15 (left pinky, bottom row). Right hand:
-        // Y U I O scroll, H J K L move the cursor, N M , . Home PgDn PgUp End.
-        // Left hand: W E R T previous tab / back / forward / next tab, S D F middle /
-        // right / left click, Z X C V mods. Hold the right thumbs for speed:
-        // left (40) = CURSOR_FAST, right (41) = CURSOR_SLOW (see &mmv_input_listener).
-        // Unused keys are &none, so letters are not typed by mistake. The LED is cyan
-        // while it is on (roBa_R.conf).
+        // Y U I O scroll, H J K L move the cursor, - right click, N M , . Home PgDn
+        // PgUp End. Left hand: W E R T previous tab / back / forward / next tab, S D F
+        // middle / right / left click, Z X C V mods. Right thumbs: hold the left one
+        // (40) for CURSOR_FAST (see &mmv_input_listener); the right one (41) is a left
+        // click. Unused keys are &none, so letters are not typed by mistake. The LED is
+        // cyan while it is on (roBa_R.conf).
         CURSOR {
             bindings = <
 &none      &kp LC(LS(TAB))  &mkp MB4      &mkp MB5      &kp LC(TAB)                      &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP  &msc SCRL_RIGHT  &none
@@ -763,8 +753,9 @@
             >;
         };
 
-        // 16, 17: speed for CURSOR, held from it (all &trans; the speed is set in
-        // &mmv_input_listener / &msc_input_listener at the top of this file).
+        // 16: faster cursor and scroll for CURSOR, held from it with &mo 16 (all &trans;
+        // the speed is set in &mmv_input_listener / &msc_input_listener at the top of
+        // this file).
         CURSOR_FAST {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
@@ -774,16 +765,7 @@
             >;
         };
 
-        CURSOR_SLOW {
-            bindings = <
-&trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                          &trans
-            >;
-        };
-
-        // 18: system (held on the right thumb, position 40).
+        // 17: system (held on the innermost left thumb key, position 39).
         BLUETOOTH {
             bindings = <
 &none   &none         &none         &none         &none                                 &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
@@ -793,7 +775,7 @@
             >;
         };
 
-        // 19, 20: LED mode indicator only (all &trans). Held for 1 s by &mode_mac /
+        // 18, 19: LED mode indicator only (all &trans). Held for 1 s by &mode_mac /
         // &mode_win; the LED shows the highest layer's color (MODE_MAC green,
         // MODE_WIN purple). Keep these two as the last layers.
         MODE_MAC {
