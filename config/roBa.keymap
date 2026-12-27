@@ -341,13 +341,16 @@
         // (19), which shows green, or MODE_WIN (20, cond_mode_win) in Windows mode,
         // purple. Colors are set in roBa_R.conf (CONFIG_RGBLED_WIDGET_LAYER_*_COLOR).
         // mode_mac: WINDOWS (layer 1) off. mode_win: WINDOWS on.
+        // &macro_wait_time sets the wait AFTER each following binding, so it goes
+        // before &macro_press (1 s lit after the press) and is reset before the release.
         mode_mac: mode_mac {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings =
                 <&macro_tap &tog_off 1>,
-                <&macro_press &mo 19>,
                 <&macro_wait_time 1000>,
+                <&macro_press &mo 19>,
+                <&macro_wait_time 0>,
                 <&macro_release &mo 19>;
         };
 
@@ -356,8 +359,9 @@
             #binding-cells = <0>;
             bindings =
                 <&macro_tap &tog_on 1>,
-                <&macro_press &mo 19>,
                 <&macro_wait_time 1000>,
+                <&macro_press &mo 19>,
+                <&macro_wait_time 0>,
                 <&macro_release &mo 19>;
         };
     };
