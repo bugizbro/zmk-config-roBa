@@ -661,9 +661,9 @@
 
         ARROW {
             bindings = <
-&trans          &trans           &trans          &trans                   &trans                       &trans          &kp TAB         &kp HOME      &kp END          &trans
-&kp LEFT_CONTROL  &kp LEFT_SHIFT   &kp LCMD        &kp LEFT_ALT             &trans   &trans      &trans  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT_ARROW  &trans
-&trans          &trans           &trans          &trans                   &trans   &trans      &trans  &trans          &trans          &trans        &trans           &trans
+&none           &none            &none           &none                    &none                        &none           &kp TAB         &kp HOME      &kp END          &none
+&kp LEFT_CONTROL  &kp LEFT_SHIFT   &kp LCMD        &kp LEFT_ALT             &none    &trans      &none   &kp LEFT_ARROW  &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT_ARROW  &none
+&none           &none            &none           &none                    &none    &none       &none   &none           &none           &none         &none            &none
 &trans          &trans           &trans          &trans                   &trans   &trans      &trans  &trans                                                         &trans
             >;
 
